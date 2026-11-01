@@ -1,922 +1,510 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ilham (IlhamXkyo) | Building Developer Tools &amp; Systems</title>
-  <meta name="description" content="Personal portfolio of Ilham (IlhamXkyo). Building developer tools, automation systems, and practical web applications. Ambon, Indonesia. Zero runtime dependencies, practical utilities, and open source systems.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilham (@IlhamXkyo) : Systems Architecture &amp; Developer Tools</title>
+<meta name="description" content="Personal portfolio of Ilham (@IlhamXkyo). Building resilient developer tools, automation systems, and high-performance web applications. Ambon, Indonesia. Zero runtime dependencies.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://ilhamxkyo.github.io/">
 
-  <!-- Favicon & Web Manifest -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="canonical" href="https://ilhamxkyo.github.io/">
+<!-- Theme Color -->
+<meta name="theme-color" content="#040406">
 
-  <!-- HTTP Cache Invalidation Directives -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ilhamxkyo.github.io/">
+<meta property="og:title" content="Ilham (@IlhamXkyo) : Systems Architecture &amp; Developer Tools">
+<meta property="og:description" content="Building resilient developer tools, automation systems, and high-performance web applications. Zero runtime dependencies.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/263917511?v=4">
 
-  <!-- Theme Color for Browser Chrome -->
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d10">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3eb">
-
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ilhamxkyo.github.io/">
-  <meta property="og:title" content="Ilham (IlhamXkyo) | Building Developer Tools &amp; Systems">
-  <meta property="og:description" content="Personal portfolio of Ilham (IlhamXkyo). Building developer tools, automation systems, and practical web applications. Ambon, Indonesia. Zero runtime dependencies.">
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/263917511?v=4">
-
-  <!-- Twitter Card Meta Tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ilham (IlhamXkyo) | Building Developer Tools &amp; Systems">
-  <meta name="twitter:description" content="Building developer tools, automation systems, and practical web applications. Ambon, Indonesia. Zero runtime dependencies.">
-  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/263917511?v=4">
-
-  <!-- Preconnect & Web Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/tokens.css?v=2.5">
-  <link rel="stylesheet" href="css/effects.css?v=2.5">
-  <link rel="stylesheet" href="css/layout.css?v=2.5">
-  <link rel="stylesheet" href="css/components.css?v=2.5">
-  <link rel="stylesheet" href="css/workbenches.css?v=2.5">
-  <link rel="stylesheet" href="css/terminal.css?v=2.5">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <!-- Skip to Main Content (WCAG 2.2 AA Accessibility) -->
-  <a href="#hero" class="skip-link">Skip to main content</a>
+<!-- Preloader Layar Penuh -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__top">
+    <span class="pl-tag">SYSTEMS ARCHITECTURE</span>
+    <span class="pl-tag">AMBON, ID</span>
+  </div>
+  <div class="preloader__center">
+    <div class="preloader__brand">
+      <span class="pl-word">ILHAM</span>
+      <span class="pl-sub">@ILHAMXKYO // DEVELOPER TOOLS</span>
+    </div>
+    <div class="preloader__number"><span id="plCount">00</span></div>
+  </div>
+  <div class="preloader__bottom">
+    <div class="preloader__line"><i id="plBar"></i></div>
+    <div class="preloader__meta">
+      <span>INITIALIZING SYSTEM RUNTIME</span>
+      <span>ZERO DEPENDENCY ARCHITECTURE</span>
+    </div>
+  </div>
+</div>
 
-  <!-- Top Razor Scroll Progress Bar -->
-  <div id="scroll-progress-line" class="scroll-progress-line"></div>
+<!-- Lapisan Film Grain Halus Anti-Banding -->
+<div class="grain" aria-hidden="true"></div>
 
-  <!-- Ambient Top Glow, Mouse Spotlight & UI-Modern Anti-Banding Texture -->
-  <div class="ambient-glow-top"></div>
-  <div class="mouse-spotlight"></div>
-  <div class="ui-noise-overlay" aria-hidden="true"></div>
-  <div class="bg-crt-scanlines"></div>
+<!-- Kursor Magnetik Halus -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor__dot"></span>
+  <span class="cursor__ring"></span>
+  <span class="cursor__label" id="cursorLabel"></span>
+</div>
 
-  <!-- Background Simulation Canvas Layer -->
-  <div id="bg-wrapper" class="bg-wrapper mode-fluid">
-    <canvas id="bg-canvas"></canvas>
+<!-- Indikator Progres Gulir Halaman -->
+<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<!-- Navigasi Minimalis Studio -->
+<header class="site-header">
+  <a href="#top" class="header__brand" data-scroll>
+    <img src="https://avatars.githubusercontent.com/u/263917511?v=4" alt="Ilham" class="brand__avatar" width="24" height="24" />
+    <span class="brand__name">ILHAM<sup>@ILHAMXKYO</sup></span>
+  </a>
+
+  <nav class="header__nav" aria-label="Navigasi Utama">
+    <a href="#works" data-scroll><span>Karya</span><em>01</em></a>
+    <a href="#ethos" data-scroll><span>Etos</span><em>02</em></a>
+    <a href="#disciplines" data-scroll><span>Disiplin</span><em>03</em></a>
+    <a href="#contact" data-scroll><span>Kontak</span><em>04</em></a>
+  </nav>
+
+  <div class="header__status">
+    <span class="status-indicator"></span>
+    <span>TERBUKA UNTUK KOLABORASI 2026/2027</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ======================================================================
+       HERO : BESPOKE WEBGL EVENT HORIZON SHADER
+       ====================================================================== -->
+  <section class="hero" id="hero">
+    <!-- WebGL Fluid Singularity Canvas -->
+    <canvas id="gl-canvas" class="hero__gl" aria-hidden="true"></canvas>
+    <div class="hero__vignette" aria-hidden="true"></div>
+
+    <!-- Rel Kamera Sinematik Kiri -->
+    <div class="hero__rail hero__rail--left" aria-hidden="true">
+      <span>AMBON, ID</span>
+      <span>SYSTEM TELEMETRY</span>
+      <span>NODE_STDLIB ● ONLINE</span>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__eyebrow">
+        <span class="eyebrow__indicator"></span>
+        <span>ILHAM (@ILHAMXKYO) : SYSTEMS ARCHITECTURE &amp; DEVELOPER TOOLS</span>
+      </div>
+
+      <h1 class="hero__headline" id="heroHeadline" aria-label="Ilham Systems">
+        <div class="title-line">
+          <span class="char" data-c="R">R</span>
+          <span class="char" data-c="E">E</span>
+          <span class="char" data-c="S">S</span>
+          <span class="char" data-c="I">I</span>
+          <span class="char" data-c="L">L</span>
+          <span class="char" data-c="I">I</span>
+          <span class="char" data-c="E">E</span>
+          <span class="char" data-c="N">N</span>
+          <span class="char" data-c="T">T</span>
+        </div>
+        <div class="title-line title-line--accent">
+          <span class="char" data-c="S">S</span>
+          <span class="char" data-c="Y">Y</span>
+          <span class="char" data-c="S">S</span>
+          <span class="char" data-c="T">T</span>
+          <span class="char" data-c="E">E</span>
+          <span class="char" data-c="M">M</span>
+          <span class="char" data-c="S">S</span>
+        </div>
+      </h1>
+
+      <div class="hero__footer-row">
+        <p class="hero__statement" data-reveal>
+          "Struggle, contend, and wriggle on." Merancang perangkat lunak deterministik,
+          utilitas CLI praktis, dan sistem aplikasi terbuka tanpa ketergantungan runtime berlebih.
+        </p>
+
+        <div class="hero__pill-group" data-reveal>
+          <span class="hero-pill">Zero Runtime Dependencies</span>
+          <span class="hero-pill">CLI &amp; OS Sockets</span>
+          <span class="hero-pill">Privacy Security</span>
+          <span class="hero-pill">Open Source MIT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indikator Gulir Bawah -->
+    <div class="hero__scroll-cue" aria-hidden="true">
+      <span>GULIR</span>
+      <span class="scroll-needle"></span>
+    </div>
+
+    <!-- Rel Kamera Sinematik Kanan (Jam Ambon WIT / WIB) -->
+    <div class="hero__rail hero__rail--right" aria-hidden="true">
+      <span>WAKTU AMBON <b id="clockHero">--:--:--</b></span>
+      <span>WIT (UTC+9)</span>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       TAPE MARQUEE : MULTI-TRACK SYSTEM STATEMENT
+       ====================================================================== -->
+  <div class="kinetic-ribbon" aria-hidden="true">
+    <div class="ribbon__track" id="ribbonTrack">
+      <span class="ribbon__item">PORTWARDEN <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">CODEMASK <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">SLOP-LENS <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">WARGA OS <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">AURUM SENTIMENT <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">ZERO RUNTIME DEPENDENCIES <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">NODE_STDLIB MASTERY <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">PORTWARDEN <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">CODEMASK <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">SLOP-LENS <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">WARGA OS <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">AURUM SENTIMENT <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">ZERO RUNTIME DEPENDENCIES <span class="ribbon__icon">◆</span></span>
+      <span class="ribbon__item">NODE_STDLIB MASTERY <span class="ribbon__icon">◆</span></span>
+    </div>
   </div>
 
-  <!-- Floating Scroll-Triggered Navigation Island (Bidirectional & Reactive) -->
-  <aside id="floating-scroll-dock" class="floating-scroll-dock" aria-label="Quick section navigation">
-    <div class="scroll-dock-container">
-      <a href="#hero" class="scroll-dock-identity" title="Return to top">
-        <img src="https://avatars.githubusercontent.com/u/263917511?v=4" alt="Ilham" class="dock-avatar" width="26" height="26" loading="lazy" decoding="async" />
-        <span class="dock-name">Ilham</span>
-      </a>
-
-      <nav class="scroll-dock-tabs" id="scroll-dock-nav">
-        <div class="scroll-dock-pill" id="scroll-dock-pill"></div>
-        <button class="dock-tab-btn active" data-target="hero" style="--tab-i: 0;">
-          <span class="dock-tab-text">Overview</span>
-        </button>
-        <button class="dock-tab-btn" data-target="featured" style="--tab-i: 1;">
-          <span class="dock-tab-text">Featured</span>
-          <span class="dock-counter-pill">5</span>
-        </button>
-        <button class="dock-tab-btn" data-target="section-labs" style="--tab-i: 2;">
-          <span class="dock-tab-text">Workbenches</span>
-        </button>
-        <button class="dock-tab-btn" data-target="section-matrix" style="--tab-i: 3;">
-          <span class="dock-tab-text">Catalogue</span>
-          <span class="dock-counter-pill">30+</span>
-        </button>
-        <button class="dock-tab-btn" data-target="section-manifesto" style="--tab-i: 4;">
-          <span class="dock-tab-text">Principles</span>
-        </button>
-        <button class="dock-tab-btn" data-target="section-contact" style="--tab-i: 5;">
-          <span class="dock-tab-text">Contact</span>
-        </button>
-      </nav>
-
-      <div class="scroll-dock-meta">
-        <div class="dock-depth-indicator" id="dock-depth-indicator">0%</div>
-        <button id="dock-theme-trigger" class="dock-icon-action theme-toggle-btn" title="Toggle Light or Dark Mode" aria-label="Toggle Theme">
-          <svg class="theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="theme-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-        <button class="dock-icon-action cmd-palette-trigger" title="Quick Search (Ctrl+K)">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button id="dock-term-trigger" class="dock-icon-action" title="Open Terminal Shell (Ctrl+~)">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 17 10 12 4 7"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Floating Glass Navbar Dock -->
-  <header class="master-header">
-    <a href="#" class="nav-brand">
-      <img src="https://avatars.githubusercontent.com/u/263917511?v=4" alt="Ilham" class="nav-avatar-mini" width="28" height="28" loading="lazy" decoding="async" />
-      <span class="nav-brand-text">Ilham</span>
-    </a>
-
-    <ul class="nav-links-row">
-      <li><a href="#featured" class="nav-link">Featured</a></li>
-      <li><a href="#section-labs" class="nav-link">Workbenches</a></li>
-      <li><a href="#section-matrix" class="nav-link">Catalogue</a></li>
-      <li><a href="#section-manifesto" class="nav-link">Principles</a></li>
-      <li><a href="#section-contact" class="nav-link">Contact</a></li>
-    </ul>
-
-    <div class="nav-actions">
-      <!-- Theme Toggle Button -->
-      <button id="theme-toggle-btn" class="nav-pill-btn theme-toggle-btn" title="Toggle Light or Dark Mode" aria-label="Toggle Theme">
-        <span class="nav-btn-icon theme-icon-wrap">
-          <svg class="theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="theme-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </span>
-        <span class="nav-btn-label theme-btn-label">THEME</span>
-      </button>
-
-      <!-- Mode Toggle -->
-      <button class="nav-pill-btn nav-mode-btn active" data-mode="fluid" title="Toggle background generative graphic" aria-label="Toggle Canvas Graphic">
-        <svg class="nav-btn-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-        <span class="nav-btn-label">CANVAS</span>
-      </button>
-
-      <!-- Audio Equalizer Button -->
-      <button id="audio-equalizer-btn" class="nav-pill-btn audio-equalizer-btn" title="Toggle procedural sound synthesis" aria-label="Toggle Sound">
-        <span class="equalizer-bar-wrap">
-          <span class="equalizer-col"></span>
-          <span class="equalizer-col"></span>
-          <span class="equalizer-col"></span>
-          <span class="equalizer-col"></span>
-        </span>
-        <span class="nav-btn-label">SOUND</span>
-      </button>
-
-      <!-- Command Palette Trigger -->
-      <button class="nav-pill-btn cmd-palette-trigger" title="Quick Command Palette (Ctrl+K)" aria-label="Search">
-        <svg class="nav-btn-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <span class="nav-btn-label">Search</span>
-        <kbd class="nav-btn-kbd" style="font-family: var(--font-mono); font-size: 10px; opacity: 0.7;">Ctrl+K</kbd>
-      </button>
-
-      <!-- Terminal Trigger -->
-      <button id="nav-term-btn" class="nav-pill-btn" title="Open terminal shell (Ctrl+~)" aria-label="Terminal">
-        <svg class="nav-btn-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 17 10 12 4 7"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-        <span class="nav-btn-label">Terminal</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Master Layout Frame -->
-  <main class="layout-container">
-
-    <!-- CENTERED MINIMALIST HERO SECTION -->
-    <section class="hero-centered-section" id="hero">
-
-      <!-- Minimalist Systems Identity Badge -->
-      <div class="hero-badge-tag reveal-on-scroll">
-        <span class="badge-symbol">◈</span>
-        <span>RESILIENT ENGINEERING · SYSTEMS ARCHITECTURE</span>
-      </div>
-
-      <!-- Prominent GitHub Avatar with Status Pulse -->
-      <div class="hero-avatar-wrap reveal-on-scroll">
-        <img src="https://avatars.githubusercontent.com/u/263917511?v=4" alt="Ilham (IlhamXkyo)" class="hero-avatar-img" width="100" height="100" decoding="async" />
-        <div class="hero-avatar-status-badge">
-          <span class="status-pulse-dot"></span>
-          <span>AVAILABLE</span>
-        </div>
-      </div>
-
-      <!-- Verified Identity & Location Badge -->
-      <div class="hero-badge-tag reveal-on-scroll reveal-delay-1">
-        <svg class="verified-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-        <span>AMBON, INDONESIA · AVAILABLE REMOTELY</span>
-      </div>
-
-      <!-- Main Persona Headline -->
-      <h1 class="hero-person-name reveal-on-scroll reveal-delay-2">Ilham</h1>
-      <div class="hero-person-handle reveal-on-scroll reveal-delay-2">@IlhamXkyo</div>
-      <h2 class="hero-main-headline reveal-on-scroll reveal-delay-2">Building developer tools, automation systems, and practical web applications.</h2>
-
-      <!-- Authentic Sub-headline -->
-      <p class="hero-statement-lead reveal-on-scroll reveal-delay-3">
-        "Struggle, contend, and wriggle on." Zero runtime dependencies, practical utilities, and open source systems built for resilience.
-      </p>
-
-      <!-- Prominent Early CTA Buttons -->
-      <div class="hero-actions-group reveal-on-scroll reveal-delay-4">
-        <a href="#featured" id="hero-jump-featured-btn" class="btn-magnetic primary">
-          <span>Explore Featured Case Studies</span>
-          <span>&rarr;</span>
-        </a>
-        <a href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer" class="btn-magnetic secondary">
-          <span>GitHub Profile</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <a href="mailto:xanderilham4@gmail.com" class="btn-magnetic secondary">
-          <span>Get in Touch</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-        </a>
-      </div>
-
-      <!-- Concrete Engineering Proof Metric Ribbon -->
-      <div class="hero-kpi-ribbon reveal-on-scroll reveal-delay-4">
-        <div class="kpi-unit">
-          <div class="kpi-number azure">30+</div>
-          <div class="kpi-caption">Repositories</div>
-        </div>
-        <div class="kpi-unit">
-          <div class="kpi-number emerald">48</div>
-          <div class="kpi-caption">Tests Passing</div>
-        </div>
-        <div class="kpi-unit">
-          <div class="kpi-number amber">0</div>
-          <div class="kpi-caption">Runtime Dependencies</div>
-        </div>
-        <div class="kpi-unit">
-          <div class="kpi-number">MIT</div>
-          <div class="kpi-caption">Open Source Licensed</div>
-        </div>
-      </div>
-
-      <!-- Authentic GitHub Profile Eye Monitoring Telemetry -->
-      <div class="hero-gif-container reveal-on-scroll reveal-delay-4" style="margin-top: 36px; margin-bottom: 0;">
-        <div class="hero-gif-card ui-border-beam">
-          <div class="ui-border-beam-inner">
-            <img 
-              src="assets/hero-profile.gif" 
-              alt="Eye Monitoring - Ilham GitHub Profile GIF" 
-              class="hero-profile-gif"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              width="280"
-              height="160"
-            />
-            <div class="hero-gif-caption">
-              <span class="status-pulse-dot"></span>
-              <span>github.com/IlhamXkyo · SYSTEM TELEMETRY</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
- 
-    <!-- SYSTEMS TELEMETRY TICKER -->
-    <div class="systems-telemetry-marquee" aria-hidden="true">
-      <div class="telemetry-marquee-track">
-        <div class="marquee-unit"><span>NODE_STDLIB</span> ZERO RUNTIME DEPENDENCIES</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>PORTWARDEN</span> REAL-TIME OS SOCKET BINDINGS</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>CODEMASK</span> BIDIRECTIONAL SYNTAX VAULT</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>SLOP-LENS</span> CLIENT-SIDE PROSE CADENCE LINTER</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>WARGA_OS</span> OFFLINE-FIRST ISO A4 PRINT SUITE</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>AURUM</span> LOCAL FINANCIAL SENTIMENT ENGINE</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>NODE_STDLIB</span> ZERO RUNTIME DEPENDENCIES</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>PORTWARDEN</span> REAL-TIME OS SOCKET BINDINGS</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>CODEMASK</span> BIDIRECTIONAL SYNTAX VAULT</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>SLOP-LENS</span> CLIENT-SIDE PROSE CADENCE LINTER</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>WARGA_OS</span> OFFLINE-FIRST ISO A4 PRINT SUITE</div>
-        <div class="marquee-sep">/</div>
-        <div class="marquee-unit"><span>AURUM</span> LOCAL FINANCIAL SENTIMENT ENGINE</div>
-        <div class="marquee-sep">/</div>
-      </div>
+  <!-- ======================================================================
+       ETOS & INTRO : SCRUB HIGHLIGHT STATEMENT
+       ====================================================================== -->
+  <section class="section-ethos" id="ethos">
+    <div class="section-badge">
+      <span class="badge-num">(01)</span>
+      <span class="badge-title">Etos : Prinsip Rekayasa</span>
+      <span class="badge-divider"></span>
     </div>
 
-    <!-- SECTION 0: ENGINEERING ARSENAL & DISCIPLINES -->
-    <section id="section-disciplines" class="section-block">
-      <div class="section-head-editorial reveal-on-scroll">
-        <div class="section-sub-label">CORE DISCIPLINES &amp; CRAFT</div>
-        <h2 class="section-title-editorial">Engineering Arsenal</h2>
-        <p class="section-description-editorial">
-          Four technical disciplines forged through persistent struggle, zero-dependency architecture, and practical problem solving.
+    <!-- Kata demi kata menyala saat di-scroll -->
+    <p class="ethos__scrub-text" data-scrub-highlight>
+      Bagi Ilham (@IlhamXkyo), rekayasa perangkat lunak adalah tentang ketahanan, bukan sekadar
+      tumpukan abstraksi yang rapuh. Zero runtime dependencies, utilitas praktis, dan sistem
+      arsitektur terbuka yang dirancang khusus untuk bertahan lama di dunia nyata.
+    </p>
+
+    <!-- Grid 3 Kolom Filosofi Rekayasa -->
+    <div class="ethos__principles">
+      <div class="principle-col" data-reveal>
+        <div class="principle-idx">01 / RESILIENCE</div>
+        <h3>Zero Dependencies</h3>
+        <p>Memaksimalkan pustaka standar (Node.js stdlib, API Web resmi, OS bindings murni). Mencegah kerapuhan rantai pasokan software dan memastikan performa tetap instan selamanya.</p>
+      </div>
+
+      <div class="principle-col" data-reveal>
+        <div class="principle-idx">02 / DETERMINISM</div>
+        <h3>Sistem Praktis</h3>
+        <p>Menolak overengineering yang tidak bernilai guna. Setiap alat yang dibangun fokus menuntaskan masalah nyata developer: manajemen port, privasi kode AI, dan kecepatan kerja.</p>
+      </div>
+
+      <div class="principle-col" data-reveal>
+        <div class="principle-idx">03 / INTEGRITY</div>
+        <h3>Integritas Open Source</h3>
+        <p>Seluruh kode sumber tersedia transparan di GitHub dengan lisensi MIT. Menjunjung tinggi auditabilitas, ketiadaan telemetri invasif, dan kepemilikan lokal penuh.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SELECTED WORKS : HORIZONTAL PINNED GALLERY
+       ====================================================================== -->
+  <section class="section-works" id="works">
+    <div class="works__pin-container">
+      <div class="works__header-meta">
+        <div class="section-badge section-badge--tight">
+          <span class="badge-num">(02)</span>
+          <span class="badge-title">Karya Terpilih : Repositori &amp; Sistem</span>
+          <span class="badge-divider"></span>
+          <span class="badge-sub">Gulir Bawah untuk Eksplorasi Menyamping →</span>
+        </div>
+      </div>
+
+      <!-- Rel Horizontal GSAP Pinned Track -->
+      <div class="works__horizontal-track" id="worksTrack">
+
+        <!-- KARYA 01 : PORTWARDEN -->
+        <article class="work-panel" data-work-panel>
+          <div class="work-panel__stage" data-panel-stage>
+            <canvas class="panel-canvas" id="canvas-portwarden" width="720" height="450"></canvas>
+            <div class="stage-tag">CLI TOOL : REAL-TIME OS SOCKET BINDINGS</div>
+            <div class="stage-award">OPEN SOURCE</div>
+          </div>
+          <div class="work-panel__meta">
+            <span class="meta-index">01</span>
+            <div class="meta-main">
+              <h2 class="work-title">PortWarden CLI</h2>
+              <p class="work-desc">
+                Manajer tabrakan port jaringan dan pembersih proses daemon sistem operasi real-time. Membantu developer mendeteksi socket terikat tanpa dependensi eksternal.
+              </p>
+              <div class="work-disciplines">
+                <span>Node.js stdlib</span>
+                <span>OS Sockets</span>
+                <span>CLI Architecture</span>
+                <span>PowerShell Integration</span>
+              </div>
+            </div>
+            <span class="meta-year">2026</span>
+          </div>
+        </article>
+
+        <!-- KARYA 02 : CODEMASK -->
+        <article class="work-panel" data-work-panel>
+          <div class="work-panel__stage" data-panel-stage>
+            <canvas class="panel-canvas" id="canvas-codemask" width="720" height="450"></canvas>
+            <div class="stage-tag">SECURITY : BIDIRECTIONAL SYNTAX VAULT</div>
+            <div class="stage-award">ZERO-LEAK</div>
+          </div>
+          <div class="work-panel__meta">
+            <span class="meta-index">02</span>
+            <div class="meta-main">
+              <h2 class="work-title">CodeMask Vault</h2>
+              <p class="work-desc">
+                Mesin penyamar kredensial dan token rahasia dua arah untuk agen AI pengembang. Mengaburkan API key dan token privat sebelum keluar ke prompt publik.
+              </p>
+              <div class="work-disciplines">
+                <span>Deterministic AST</span>
+                <span>Cryptographic Tokenizer</span>
+                <span>AI Agent Guard</span>
+                <span>Local Vault</span>
+              </div>
+            </div>
+            <span class="meta-year">2026</span>
+          </div>
+        </article>
+
+        <!-- KARYA 03 : SLOP-LENS -->
+        <article class="work-panel" data-work-panel>
+          <div class="work-panel__stage" data-panel-stage>
+            <canvas class="panel-canvas" id="canvas-sloplens" width="720" height="450"></canvas>
+            <div class="stage-tag">PROSE LINTER : CLIENT-SIDE CADENCE ANALYZER</div>
+            <div class="stage-award">ANTI-SLOP</div>
+          </div>
+          <div class="work-panel__meta">
+            <span class="meta-index">03</span>
+            <div class="meta-main">
+              <h2 class="work-title">Slop-Lens Linter</h2>
+              <p class="work-desc">
+                Penganalisis ritme tulisan dan pendeteksi pola klise teks generik AI secara instan di peramban. Bekerja 100% offline tanpa latensi panggilan server luar.
+              </p>
+              <div class="work-disciplines">
+                <span>Linguistic Cadence</span>
+                <span>Client-Side JS</span>
+                <span>Zero Latency</span>
+                <span>Pure Heuristics</span>
+              </div>
+            </div>
+            <span class="meta-year">2025</span>
+          </div>
+        </article>
+
+        <!-- KARYA 04 : WARGA OS -->
+        <article class="work-panel" data-work-panel>
+          <div class="work-panel__stage" data-panel-stage>
+            <canvas class="panel-canvas" id="canvas-wargaos" width="720" height="450"></canvas>
+            <div class="stage-tag">OFFLINE SYSTEM : ISO A4 DOCUMENT SUITE</div>
+            <div class="stage-award">COMMUNITY</div>
+          </div>
+          <div class="work-panel__meta">
+            <span class="meta-index">04</span>
+            <div class="meta-main">
+              <h2 class="work-title">Warga OS Suite</h2>
+              <p class="work-desc">
+                Sistem administrasi kependudukan offline-first untuk sintesis dokumen format ISO A4 siap cetak. Membantu tata kelola data komunitas lokal tanpa server internet.
+              </p>
+              <div class="work-disciplines">
+                <span>Offline-First</span>
+                <span>Local Database</span>
+                <span>ISO A4 Layout Engine</span>
+                <span>PWA</span>
+              </div>
+            </div>
+            <span class="meta-year">2025</span>
+          </div>
+        </article>
+
+        <!-- KARYA 05 : AURUM SENTIMENT -->
+        <article class="work-panel" data-work-panel>
+          <div class="work-panel__stage" data-panel-stage>
+            <canvas class="panel-canvas" id="canvas-aurum" width="720" height="450"></canvas>
+            <div class="stage-tag">ANALYTICS : LOCAL FINANCIAL SENTIMENT ENGINE</div>
+            <div class="stage-award">TELEMETRY</div>
+          </div>
+          <div class="work-panel__meta">
+            <span class="meta-index">05</span>
+            <div class="meta-main">
+              <h2 class="work-title">Aurum Financial Engine</h2>
+              <p class="work-desc">
+                Mesin analisis sentimen pasar finansial dan telemetri model AI lokal. Menghitung korelasi berita pasar saham langsung di perangkat pengguna secara privat.
+              </p>
+              <div class="work-disciplines">
+                <span>Local Analytics</span>
+                <span>Sentiment Vector</span>
+                <span>Market Telemetry</span>
+                <span>Private Computing</span>
+              </div>
+            </div>
+            <span class="meta-year">2024</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       DISIPLIN & KAPABILITAS : INTERACTIVE ROW HOVER
+       ====================================================================== -->
+  <section class="section-disciplines" id="disciplines">
+    <div class="section-badge">
+      <span class="badge-num">(03)</span>
+      <span class="badge-title">Kapabilitas : Disiplin Rekayasa</span>
+      <span class="badge-divider"></span>
+    </div>
+
+    <div class="disciplines-list">
+      <div class="discipline-row" data-disc-row>
+        <span class="disc-num">01</span>
+        <span class="disc-title">Systems &amp; CLI Architecture</span>
+        <span class="disc-desc">Pembuatan alat pengembang command-line berkecepatan tinggi, manajemen soket OS, dan utilitas terminal.</span>
+        <span class="disc-arrow">↗</span>
+      </div>
+
+      <div class="discipline-row" data-disc-row>
+        <span class="disc-num">02</span>
+        <span class="disc-title">Developer Security &amp; AST Vault</span>
+        <span class="disc-desc">Penyamaran kredensial rahasia, audit rantai pasok software, dan isolasi token aman untuk workflow agen AI.</span>
+        <span class="disc-arrow">↗</span>
+      </div>
+
+      <div class="discipline-row" data-disc-row>
+        <span class="disc-num">03</span>
+        <span class="disc-title">Offline-First Desktop &amp; Web Apps</span>
+        <span class="disc-desc">Perancangan sistem mandiri tanpa dependensi cloud, pemrosesan dokumen lokal, dan arsitektur database peramban.</span>
+        <span class="disc-arrow">↗</span>
+      </div>
+
+      <div class="discipline-row" data-disc-row>
+        <span class="disc-num">04</span>
+        <span class="disc-title">High-Performance Kinetic UI</span>
+        <span class="disc-desc">Antarmuka web interaktif berstandar sinematik: akselerasi GPU WebGL, kurva fisika GSAP, dan momentum gulir Lenis.</span>
+        <span class="disc-arrow">↗</span>
+      </div>
+
+      <div class="discipline-row" data-disc-row>
+        <span class="disc-num">05</span>
+        <span class="disc-title">Workflow Automation &amp; Daemon Bridges</span>
+        <span class="disc-desc">Integrasi automasi sistem operasi, background watcher, dan jembatan kontrol C2 lokal yang deterministik.</span>
+        <span class="disc-arrow">↗</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       METRIK TELEMETRI : 4-KOLOM COUNT-UP
+       ====================================================================== -->
+  <section class="section-telemetry">
+    <div class="telemetry-block" data-reveal>
+      <div class="telemetry-number">
+        <span class="counter-num" data-count="30">0</span><span class="counter-suffix">+</span>
+      </div>
+      <div class="telemetry-label">Repositori Terbuka GitHub</div>
+      <div class="telemetry-sub">github.com/IlhamXkyo</div>
+    </div>
+
+    <div class="telemetry-block" data-reveal>
+      <div class="telemetry-number">
+        <span class="counter-num" data-count="48">0</span>
+      </div>
+      <div class="telemetry-label">Test Suites Otomatis Lulus</div>
+      <div class="telemetry-sub">Zero Defect Testing</div>
+    </div>
+
+    <div class="telemetry-block" data-reveal>
+      <div class="telemetry-number">
+        <span class="counter-num" data-count="0">0</span>
+      </div>
+      <div class="telemetry-label">Runtime Dependencies Tambahan</div>
+      <div class="telemetry-sub">Murni Standar Node.js &amp; Web</div>
+    </div>
+
+    <div class="telemetry-block" data-reveal>
+      <div class="telemetry-number">
+        <span class="counter-num" data-count="100">0</span><span class="counter-suffix">%</span>
+      </div>
+      <div class="telemetry-label">Open Source Berlisensi MIT</div>
+      <div class="telemetry-sub">Bebas Dipakai Komunitas</div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       KONTAK : CINEMATIC OUTRO & MAGNETIC EMAIL
+       ====================================================================== -->
+  <section class="section-contact" id="contact">
+    <div class="section-badge">
+      <span class="badge-num">(04)</span>
+      <span class="badge-title">Inisiasi : Hubungi Ilham</span>
+      <span class="badge-divider"></span>
+    </div>
+
+    <h2 class="contact__giant-title" aria-label="Bangun Sistem Berdaya Tahan">
+      <span class="title-strip"><span class="strip-inner">LET US BUILD</span></span>
+      <span class="title-strip"><span class="strip-inner">WHAT <em>LASTS</em><span class="title-dot"></span></span></span>
+    </h2>
+
+    <div class="contact__content-grid">
+      <div class="contact__left">
+        <p class="contact-lead">
+          Terbuka untuk diskusi arsitektur perangkat lunak, kolaborasi utilitas open source,
+          atau perancangan sistem web berdaya tahan tinggi.
         </p>
-      </div>
 
-      <div class="hero-routine-grid reveal-on-scroll reveal-delay-1">
-        <div class="routine-card">
-          <span class="routine-num">CLI &amp; DEVTOOLS</span>
-          <span class="routine-title">Zero-Dependency Tooling</span>
-          <span class="routine-desc">Writing pure Node.js and TypeScript CLI utilities using native standard libraries, eliminating unnecessary package bloat and external supply-chain dependencies.</span>
-        </div>
-        <div class="routine-card">
-          <span class="routine-num">INTERFACE SYSTEMS</span>
-          <span class="routine-title">Clean UI &amp; Systems Design</span>
-          <span class="routine-desc">Designing interfaces with clean typography, balanced layouts, high-contrast usability, and responsive micro-interactions.</span>
-        </div>
-        <div class="routine-card">
-          <span class="routine-num">RUNTIME &amp; SOCKETS</span>
-          <span class="routine-title">Process Tree &amp; Socket Control</span>
-          <span class="routine-desc">Tracing operating system socket bindings, investigating local port collisions, managing process trees, and ensuring clean termination of orphaned server processes.</span>
-        </div>
-        <div class="routine-card">
-          <span class="routine-num">CIVIC &amp; STYLOMETRICS</span>
-          <span class="routine-title">Civic Apps &amp; Text Analysis</span>
-          <span class="routine-desc">Engineering offline-first administrative utilities for citizens and text linters to analyze sentence cadence and remove corporate cliches from prose.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 1: FEATURED CASE STUDIES -->
-    <section id="featured" class="section-block">
-      <div class="section-head-editorial reveal-on-scroll">
-        <div class="section-sub-label">FEATURED CASE STUDIES</div>
-        <h2 class="section-title-editorial">Flagship Case Studies</h2>
-        <p class="section-description-editorial">
-          Deep technical breakdowns of 5 core systems. Real problem statements, architectural decisions, technical challenges, and verifiable benchmarks.
-        </p>
-      </div>
-
-      <div class="featured-cases-list">
-
-        <!-- Case 1: CodeMask -->
-        <article class="featured-case-card tilt-card ui-spotlight-card reveal-on-scroll">
-          <div class="case-header-row">
-            <div>
-              <div class="case-meta-badges">
-                <span class="case-step-pill">CASE STUDY 01</span>
-                <span class="card-category-tag tools">DEVTOOLS</span>
-              </div>
-              <h3 class="case-title">CodeMask</h3>
-              <div class="case-tagline">Secret Redactor &amp; LLM Egress Sanitizer</div>
-            </div>
-            <div class="case-tech-strip">Pure JavaScript · Zero Dependencies · Memory Vault</div>
-          </div>
-
-          <div class="case-problem-callout">
-            <div class="case-problem-label">PROBLEM STATEMENT</div>
-            <div class="case-problem-text">Developers frequently leak live API keys, database credentials, and Bearer tokens when pasting code snippets into LLM chats.</div>
-          </div>
-
-          <div class="case-grid-matrix">
-            <div class="case-metric-box">
-              <span class="case-box-label">WHY I BUILT IT</span>
-              <span class="case-box-desc">Accidental credential leakage into cloud AI providers causes severe security exposures. Existing linters either block the prompt completely or do not provide bidirectional reversal.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label green">WHAT WAS IMPLEMENTED</span>
-              <span class="case-box-desc">A bidirectional syntax-preserving token masker in pure JavaScript. Scans code for high-entropy patterns (OpenAI, Anthropic, Stripe, AWS, Postgres URIs, JWTs) and replaces them with deterministic placeholders (__CODEMASK_API_KEY_1__), storing mappings in an isolated memory vault for instant restoration upon response ingress.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label amber">TECHNICAL CHALLENGE</span>
-              <span class="case-box-desc">Preserving strict programming language syntax (JSON, SQL, Python, JavaScript) without corrupting quotes, commas, brackets, or string boundaries during regular expression substitution.</span>
-            </div>
-
-            <div class="case-metric-box highlight">
-              <span class="case-box-label">RESULT / BENCHMARK / TESTS</span>
-              <span class="case-box-desc">0 external dependencies. Sub-millisecond execution (&lt; 1.2ms for 1,000 lines of code). 42 passing automated test assertions with 100% bidirectional restoration accuracy.</span>
-            </div>
-          </div>
-
-          <div class="case-actions-bar">
-            <a href="#codemask-workbench" class="case-action-btn primary">
-              <span>Interactive Workbench</span>
-              <span>&rarr;</span>
-            </a>
-            <a href="https://github.com/IlhamXkyo/codemask" target="_blank" rel="noopener noreferrer" class="case-action-btn secondary">
-              <span>GitHub Repository</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Case 2: Portwarden Sentinel -->
-        <article class="featured-case-card tilt-card ui-spotlight-card reveal-on-scroll">
-          <div class="case-header-row">
-            <div>
-              <div class="case-meta-badges">
-                <span class="case-step-pill">CASE STUDY 02</span>
-                <span class="card-category-tag tools">DEVTOOLS</span>
-              </div>
-              <h3 class="case-title">Portwarden Sentinel</h3>
-              <div class="case-tagline">Cross-Platform Port Collision Inspector &amp; Zombie Process Terminator</div>
-            </div>
-            <div class="case-tech-strip">Node.js Standard Library · Cross-Platform CLI · Netstat/Lsof/SS</div>
-          </div>
-
-          <div class="case-problem-callout">
-            <div class="case-problem-label">PROBLEM STATEMENT</div>
-            <div class="case-problem-text">Orphaned background dev servers (Node, Vite, Next.js, Postgres) hold onto network ports and throw EADDRINUSE: port already in use errors during development.</div>
-          </div>
-
-          <div class="case-grid-matrix">
-            <div class="case-metric-box">
-              <span class="case-box-label">WHY I BUILT IT</span>
-              <span class="case-box-desc">Developers waste minutes searching for obscure PIDs using multi-step shell commands (lsof -i :3000, netstat -ano, taskkill /PID ... /F) just to restart their local servers.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label green">WHAT WAS IMPLEMENTED</span>
-              <span class="case-box-desc">A lightweight, zero-dependency CLI utility written in pure Node.js standard library (child_process, net). Queries native OS socket tables across Windows (netstat), macOS (lsof), and Linux (ss), maps socket bindings to process tree PIDs, and dispatches verified graceful or force terminations.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label amber">TECHNICAL CHALLENGE</span>
-              <span class="case-box-desc">Windows netstat and Unix lsof have vastly different column formatting, buffering characteristics, and race conditions where a killed process takes a few hundred milliseconds to fully release OS socket handles.</span>
-            </div>
-
-            <div class="case-metric-box highlight">
-              <span class="case-box-label">RESULT / BENCHMARK / TESTS</span>
-              <span class="case-box-desc">0 external npm dependencies. Executes in under 120ms. Verified release polling loop ensures port is 100% available before terminal return.</span>
-            </div>
-          </div>
-
-          <div class="case-actions-bar">
-            <a href="#portwarden-workbench" class="case-action-btn primary">
-              <span>Interactive Workbench</span>
-              <span>&rarr;</span>
-            </a>
-            <a href="https://github.com/IlhamXkyo/portwarden" target="_blank" rel="noopener noreferrer" class="case-action-btn secondary">
-              <span>GitHub Repository</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Case 3: Slop-Lens -->
-        <article class="featured-case-card tilt-card ui-spotlight-card reveal-on-scroll">
-          <div class="case-header-row">
-            <div>
-              <div class="case-meta-badges">
-                <span class="case-step-pill">CASE STUDY 03</span>
-                <span class="card-category-tag nlp">NLP</span>
-              </div>
-              <h3 class="case-title">Slop-Lens Linter</h3>
-              <div class="case-tagline">Real-Time Stylometrics Inspector &amp; AI Heuristic Linter</div>
-            </div>
-            <div class="case-tech-strip">Client-Side JavaScript · Stylometrics Pipeline · Web Audio API</div>
-          </div>
-
-          <div class="case-problem-callout">
-            <div class="case-problem-label">PROBLEM STATEMENT</div>
-            <div class="case-problem-text">Generic AI text generators produce monotonous, low-burstiness prose filled with predictable corporate buzzwords and robotic transitional formulas.</div>
-          </div>
-
-          <div class="case-grid-matrix">
-            <div class="case-metric-box">
-              <span class="case-box-label">WHY I BUILT IT</span>
-              <span class="case-box-desc">Reviewing engineering logs, technical documentation, and proposals required a transparent, client-side tool to spot repetitive AI tropes without sending sensitive drafts to third-party SaaS checkers.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label green">WHAT WAS IMPLEMENTED</span>
-              <span class="case-box-desc">An in-browser stylometrics pipeline computing sentence length standard deviation (burstiness distribution), syllable complexity entropy, and heuristic dictionary matching across both English and Indonesian corporate cliches. Generates an optical barcode visualization representing sentence cadence.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label amber">TECHNICAL CHALLENGE</span>
-              <span class="case-box-desc">Designing robust sentence boundary parsing that correctly handles abbreviations, decimal numbers, unpunctuated final clauses, and bilingual text without loading heavyweight NLP Python binaries into the browser.</span>
-            </div>
-
-            <div class="case-metric-box highlight">
-              <span class="case-box-label">RESULT / BENCHMARK / TESTS</span>
-              <span class="case-box-desc">Runs 100% client-side in vanilla JavaScript. Telemetry updates in under 4ms on 5,000-word documents. Accurately flags over 18 known AI cliche categories with dynamic optical rhythm graphs.</span>
-            </div>
-          </div>
-
-          <div class="case-actions-bar">
-            <a href="#sloplens-workbench" class="case-action-btn primary">
-              <span>Interactive Workbench</span>
-              <span>&rarr;</span>
-            </a>
-            <a href="https://github.com/IlhamXkyo/slop-lens" target="_blank" rel="noopener noreferrer" class="case-action-btn secondary">
-              <span>GitHub Repository</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Case 4: Warga-OS -->
-        <article class="featured-case-card tilt-card ui-spotlight-card reveal-on-scroll">
-          <div class="case-header-row">
-            <div>
-              <div class="case-meta-badges">
-                <span class="case-step-pill">CASE STUDY 04</span>
-                <span class="card-category-tag civic">CIVIC</span>
-              </div>
-              <h3 class="case-title">Warga-OS</h3>
-              <div class="case-tagline">Offline-First Citizen Administration &amp; Utility Suite</div>
-            </div>
-            <div class="case-tech-strip">Offline-First Web App · ISO A4 Paged Media · LocalStorage</div>
-          </div>
-          <div class="case-problem-callout">
-            <div class="case-problem-label">PROBLEM STATEMENT</div>
-            <div class="case-problem-text">Indonesian neighborhood administrators (RT/RW) and residents struggle with convoluted government portals, inaccessible printers, and manual administrative form formatting.</div>
-          </div>
-
-          <div class="case-grid-matrix">
-            <div class="case-metric-box">
-              <span class="case-box-label">WHY I BUILT IT</span>
-              <span class="case-box-desc">Local neighborhood administration needs instant, offline-capable tools to generate standardized citizen letters and verify residency without relying on spotty internet or paying administrative middlemen.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label green">WHAT WAS IMPLEMENTED</span>
-              <span class="case-box-desc">An offline-first web application featuring standardized administrative letter generators (Surat Pengantar RT/RW, Keterangan Domisili) formatted to ISO A4 print standards, a PLN electricity token cost estimator, and quick-reference citizen rights documentation.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label amber">TECHNICAL CHALLENGE</span>
-              <span class="case-box-desc">Ensuring pixel-perfect CSS @media print layout rendering that matches official Indonesian administrative templates across diverse desktop and mobile browsers with zero external PDF rendering services.</span>
-            </div>
-
-            <div class="case-metric-box highlight">
-              <span class="case-box-label">RESULT / BENCHMARK / TESTS</span>
-              <span class="case-box-desc">100% offline functionality via browser service worker and local storage. Zero database server overhead. Standard A4 print compliance verified across Chrome, Firefox, and mobile Safari.</span>
-            </div>
-          </div>
-
-          <div class="case-actions-bar">
-            <button type="button" class="case-action-btn primary btn-inspect" data-id="warga-os">
-              <span>Inspect Architecture</span>
-              <span>&rarr;</span>
-            </button>
-            <a href="https://github.com/IlhamXkyo/warga-os" target="_blank" rel="noopener noreferrer" class="case-action-btn secondary">
-              <span>GitHub Repository</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Case 5: Aurum-AI-Terminal -->
-        <article class="featured-case-card tilt-card ui-spotlight-card reveal-on-scroll">
-          <div class="case-header-row">
-            <div>
-              <div class="case-meta-badges">
-                <span class="case-step-pill">CASE STUDY 05</span>
-                <span class="card-category-tag quant">QUANT &amp; AI</span>
-              </div>
-              <h3 class="case-title">Aurum-AI-Terminal</h3>
-              <div class="case-tagline">Local Financial Sentiment &amp; Quantitative Signal Engine</div>
-            </div>
-            <div class="case-tech-strip">JavaScript Terminal UI · Financial Sentiment Lexicon · Real-Time Telemetry</div>
-          </div>
-
-          <div class="case-problem-callout">
-            <div class="case-problem-label">PROBLEM STATEMENT</div>
-            <div class="case-problem-text">Retail trading algorithms often rely on heavy, opaque cloud black-boxes that cannot be inspected, run offline, or integrated into lightweight terminal setups.</div>
-          </div>
-
-          <div class="case-grid-matrix">
-            <div class="case-metric-box">
-              <span class="case-box-label">WHY I BUILT IT</span>
-              <span class="case-box-desc">Built to explore rule-based quantitative signal filtering and news sentiment scoring on precious metal assets (XAU/USD) directly through an interactive terminal interface.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label green">WHAT WAS IMPLEMENTED</span>
-              <span class="case-box-desc">A terminal-based quantitative analysis dashboard that aggregates market price ticks, computes technical momentum indicators (RSI, Bollinger Bands, EMA crossovers), and matches financial headlines against an annotated market sentiment lexicon.</span>
-            </div>
-
-            <div class="case-metric-box">
-              <span class="case-box-label amber">TECHNICAL CHALLENGE</span>
-              <span class="case-box-desc">Preventing UI thread stutter during rapid incoming tick updates while maintaining synchronous indicator calculations and dynamic terminal ASCII telemetry.</span>
-            </div>
-
-            <div class="case-metric-box highlight">
-              <span class="case-box-label">RESULT / BENCHMARK / TESTS</span>
-              <span class="case-box-desc">Processes 500+ simulated price ticks per second with zero frame drops. Sub-10ms indicator calculation cycles and modular architecture for backtesting historical scenarios.</span>
-            </div>
-          </div>
-
-          <div class="case-actions-bar">
-            <button type="button" class="case-action-btn primary btn-inspect" data-id="aurum-ai-terminal">
-              <span>Inspect Architecture</span>
-              <span>&rarr;</span>
-            </button>
-            <a href="https://github.com/IlhamXkyo/aurum-ai-terminal" target="_blank" rel="noopener noreferrer" class="case-action-btn secondary">
-              <span>GitHub Repository</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- SECTION 2: INTERACTIVE WORKBENCHES -->
-    <section id="section-labs" class="section-block">
-      <div class="section-head-editorial reveal-on-scroll">
-        <div class="section-sub-label">02 · INTERACTIVE WORKBENCHES</div>
-        <h2 class="section-title-editorial">Flagship Workbenches</h2>
-        <p class="section-description-editorial">
-          Hands-on live implementations of tools created by Ilham. Test secret masking, process port termination, and stylometric prose linting right in the browser.
-        </p>
-      </div>
-
-      <div class="workbench-tabs-bar reveal-on-scroll">
-        <div class="wb-tab-glider" id="wb-tab-glider"></div>
-        <button class="wb-tab-nav-btn active" data-wb="all">
-          <span class="wb-tab-icon">▦</span>
-          <span>ALL LABS</span>
-        </button>
-        <button class="wb-tab-nav-btn" data-wb="codemask">
-          <span class="wb-tab-icon">◈</span>
-          <span>CODEMASK PRIVACY</span>
-        </button>
-        <button class="wb-tab-nav-btn" data-wb="portwarden">
-          <span class="wb-tab-icon">⎔</span>
-          <span>PORTWARDEN SENTINEL</span>
-        </button>
-        <button class="wb-tab-nav-btn" data-wb="sloplens">
-          <span class="wb-tab-icon">◈</span>
-          <span>SLOP-LENS LINTER</span>
-        </button>
-      </div>
-
-      <div class="workbenches-grid">
-
-        <!-- 1. CodeMask Secret Redaction Sandbox -->
-        <article id="codemask-workbench" class="workbench-card tilt-card reveal-on-scroll">
-          <div class="tilt-glare"></div>
-          <div class="workbench-top-bar">
-            <div class="workbench-meta">
-              <span class="wb-tag">TOOLS · PRIVACY</span>
-              <h3 class="wb-title">CodeMask Syntax-Preserving Secret Redactor</h3>
-            </div>
-            <div class="wb-telemetry-strip">
-              <div class="telemetry-item"><span class="telemetry-lbl">STATUS:</span> <span class="telemetry-val cm-telemetry-status" style="color: var(--accent-sage);">PROTECTED</span></div>
-              <div class="telemetry-item"><span class="telemetry-lbl">SECRETS MASKED:</span> <span class="telemetry-val cm-telemetry-count">4 SECRETS</span></div>
-              <div class="telemetry-item"><span class="telemetry-lbl">TEST ACCURACY:</span> <span class="telemetry-val cm-telemetry-ast" style="color: var(--accent-sage);">100% RESTORABLE</span></div>
-            </div>
-          </div>
-
-          <div class="codemask-viewport">
-            <div class="cm-dual-editor">
-              <div class="cm-pane">
-                <div class="cm-pane-header">
-                  <span>INPUT CODE (CONTAINING SECRETS)</span>
-                  <span class="cm-pane-badge raw">RAW CODE</span>
-                </div>
-                <textarea class="cm-code-editor" spellcheck="false" placeholder="Paste code with API keys, tokens, or URIs..."></textarea>
-              </div>
-
-              <div class="cm-pane">
-                <div class="cm-pane-header">
-                  <span>MASKED LLM EGRESS (REDACTED)</span>
-                  <span class="cm-pane-badge safe">PROMPT SAFE</span>
-                </div>
-                <div class="cm-code-preview" title="Click Copy Prompt-Safe to copy this text"></div>
-              </div>
-            </div>
-
-            <div class="cm-vault-strip">
-              <div class="cm-vault-left">
-                <span class="cm-vault-lbl">LOCAL SECRET VAULT:</span>
-                <div class="cm-chips-list"></div>
-              </div>
-              <div class="cm-toast">COPIED TO CLIPBOARD</div>
-            </div>
-          </div>
-
-          <div class="wb-controls-bar">
-            <div class="wb-control-group">
-              <label class="wb-ctrl-label">PRESET TEMPLATE:</label>
-              <select class="wb-select cm-preset-select">
-                <option value="backend">Express / Node.js Production Config</option>
-                <option value="agent">LangChain / Python Agent Secrets</option>
-                <option value="docker">Microservice Docker Environment</option>
-              </select>
-            </div>
-
-            <div class="wb-btn-row">
-              <button class="wb-btn cm-mask-btn active">MASK SECRETS (EGRESS)</button>
-              <button class="wb-btn cm-unmask-btn secondary">RESTORE ORIGINAL (INGRESS)</button>
-              <button class="wb-btn cm-copy-btn">COPY PROMPT-SAFE CODE</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. Portwarden Sentinel Terminal -->
-        <article id="portwarden-workbench" class="workbench-card tilt-card reveal-on-scroll">
-          <div class="tilt-glare"></div>
-          <div class="workbench-top-bar">
-            <div class="workbench-meta">
-              <span class="wb-tag green">CLI UTILITY</span>
-              <h3 class="wb-title">Portwarden Port Sentinel &amp; Terminator</h3>
-            </div>
-            <div class="wb-telemetry-strip">
-              <div class="telemetry-item"><span class="telemetry-lbl">STATUS:</span> <span class="telemetry-val pw-telemetry-status" style="color: var(--accent-sage);">READY</span></div>
-              <div class="telemetry-item"><span class="telemetry-lbl">ACTIVE ZOMBIES:</span> <span class="telemetry-val pw-telemetry-count">3 PROCESSES</span></div>
-            </div>
-          </div>
-
-          <div class="portwarden-terminal-viewport">
-            <div class="pw-term-screen"></div>
-          </div>
-
-          <div class="wb-controls-bar">
-            <div class="wb-btn-row">
-              <button class="wb-btn pw-spawn-btn" data-port="3000">SPAWN NODE :3000</button>
-              <button class="wb-btn pw-spawn-btn" data-port="5432">SPAWN POSTGRES :5432</button>
-              <button class="wb-btn pw-spawn-btn" data-port="8080">SPAWN VITE :8080</button>
-              <button class="wb-btn pw-free-all-btn" style="border-color: rgba(224, 90, 71, 0.4); color: var(--accent-terracotta);">KILL ALL ZOMBIES</button>
-            </div>
-            <div class="pw-cli-hint">TRY TYPING: <kbd>portwarden free 3000</kbd></div>
-          </div>
-        </article>
-
-        <!-- 3. Slop-Lens Stylometrics Workbench -->
-        <article id="sloplens-workbench" class="workbench-card tilt-card reveal-on-scroll">
-          <div class="tilt-glare"></div>
-          <div class="workbench-top-bar">
-            <div class="workbench-meta">
-              <span class="wb-tag amber">TEXT ANALYSIS</span>
-              <h3 class="wb-title">Slop-Lens Prose Rhythm &amp; Heuristic Linter</h3>
-            </div>
-            <div class="wb-telemetry-strip">
-              <div class="telemetry-item"><span class="telemetry-lbl">BURSTINESS:</span> <span class="telemetry-val sl-burstiness-val">0.42</span></div>
-              <div class="telemetry-item"><span class="telemetry-lbl">AI CLICHES:</span> <span class="telemetry-val sl-cliche-val" style="color: var(--accent-sage);">0 DETECTED</span></div>
-              <div class="telemetry-item"><span class="telemetry-lbl">SLOP RISK:</span> <span class="telemetry-val sl-score-val" style="color: var(--accent-sage);">AUTHENTIC (4%)</span></div>
-            </div>
-          </div>
-
-          <div class="sloplens-editor-viewport">
-            <textarea class="sl-input-textarea" placeholder="Type or paste prose to inspect sentence rhythm, burstiness, and AI cliches..."></textarea>
-            <div class="sl-cadence-visualizer">
-              <div class="sl-cadence-label">SENTENCE LENGTH CADENCE BARCODE:</div>
-              <div class="sl-barcode-strip"></div>
-            </div>
-          </div>
-
-          <div class="wb-controls-bar">
-            <div class="wb-control-group">
-              <label class="wb-ctrl-label">PRESET SAMPLES:</label>
-              <select class="wb-select sl-sample-select">
-                <option value="authentic">Authentic Human Dev Log</option>
-                <option value="slop">Corporate AI Assistant Slop</option>
-                <option value="id-slop">Indonesian Corporate AI Slop</option>
-                <option value="id-authentic">Indonesian Civic Craft (WargaOS)</option>
-              </select>
-            </div>
-            <button class="wb-btn sl-analyze-btn active">ANALYZE CADENCE</button>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- SECTION 3: FULL REPOSITORY MATRIX (30+ REPOSITORIES) -->
-    <section id="section-matrix" class="section-block">
-      <div class="section-head-editorial reveal-on-scroll">
-        <div class="section-sub-label">03 · OPEN SOURCE CATALOGUE</div>
-        <h2 class="section-title-editorial">All Repositories &amp; Experiments</h2>
-        <p class="section-description-editorial">
-          Filter through Ilham's 30+ authentic open-source projects across CLI devtools, civic apps, NLP linters, quantitative algorithms, and tactile games.
-        </p>
-      </div>
-
-      <!-- Filter Controls Bar -->
-      <div class="matrix-filter-bar reveal-on-scroll">
-        <div class="filter-pills-row">
-          <button class="filter-pill-btn active" data-category="all">
-            <span>ALL</span>
-            <span class="pill-count">30</span>
-          </button>
-          <button class="filter-pill-btn" data-category="tools">
-            <span>DEVTOOLS</span>
-            <span class="pill-count">10</span>
-          </button>
-          <button class="filter-pill-btn" data-category="civic">
-            <span>CIVIC</span>
-            <span class="pill-count">5</span>
-          </button>
-          <button class="filter-pill-btn" data-category="quant">
-            <span>QUANT &amp; AI</span>
-            <span class="pill-count">9</span>
-          </button>
-          <button class="filter-pill-btn" data-category="nlp">
-            <span>NLP</span>
-            <span class="pill-count">3</span>
-          </button>
-          <button class="filter-pill-btn" data-category="games">
-            <span>GAMES</span>
-            <span class="pill-count">3</span>
-          </button>
-        </div>
-
-        <div class="search-input-wrap">
-          <svg class="search-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="projects-search-input" class="cyber-search-input catalogue-search-input" placeholder="Search 30+ repositories..." />
-        </div>
-      </div>
-
-      <!-- Dynamic Cards Grid -->
-      <div id="projects-grid" class="projects-grid"></div>
-    </section>
-
-    <!-- SECTION 4: ENGINEERING PRINCIPLES -->
-    <section id="section-manifesto" class="section-block">
-      <div class="section-head-editorial reveal-on-scroll">
-        <div class="section-sub-label">04 · CORE CRAFT</div>
-        <h2 class="section-title-editorial">Engineering Principles</h2>
-        <p class="section-description-editorial">
-          Principles formulated through hundreds of hours of CLI tool development, civic software engineering, and real-world system debugging.
-        </p>
-      </div>
-
-      <div class="manifesto-grid">
-        <div class="project-card reveal-on-scroll">
-          <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-terracotta); margin-bottom: 8px;">01 · INTEGRITY</div>
-          <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">Build the whole path.</h3>
-          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
-            No fake buttons, empty stubs, or demo-only logic. Every workflow connects completely from input to execution, state persistence, or clean termination.
-          </p>
-        </div>
-
-        <div class="project-card reveal-on-scroll reveal-delay-1">
-          <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-sage); margin-bottom: 8px;">02 · LEAN STACK</div>
-          <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">Prefer simple dependencies.</h3>
-          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
-            Use the standard library when it makes the system clearer. Native APIs eliminate vulnerability supply-chain bloat and runtime overhead.
-          </p>
-        </div>
-
-        <div class="project-card reveal-on-scroll reveal-delay-2">
-          <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-saffron); margin-bottom: 8px;">03 · ERGONOMICS</div>
-          <h3 style="font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">Polish with purpose.</h3>
-          <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
-            Animation exists to communicate state, not decorate the screen. Visual elements serve clear hierarchy, tactile feedback, and direct utility.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: CONTACT & COMMUNICATIONS -->
-    <section id="section-contact" class="section-block reveal-on-scroll" style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 56px 32px; text-align: center;">
-      <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-terracotta); letter-spacing: 0.08em; margin-bottom: 10px;">05 · DIRECT COMMUNICATIONS</div>
-      <h2 style="font-size: var(--font-h2); font-weight: 800; margin-bottom: 14px; color: var(--text-primary);">
-        Let us Build Something Meaningful
-      </h2>
-      <p style="font-size: 15px; color: var(--text-secondary); max-width: 560px; margin: 0 auto 32px auto; line-height: 1.6;">
-        Open for engineering collaborations, developer tooling architecture, and civic software development.
-      </p>
-
-      <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <a href="mailto:xanderilham4@gmail.com" class="btn-magnetic primary">
-          <span>xanderilham4@gmail.com</span>
-        </a>
-        <a href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer" class="btn-magnetic secondary">
-          <span>GitHub: @IlhamXkyo</span>
+        <a class="magnetic-mail-pill magnetic" href="mailto:xanderilham4@gmail.com">
+          <span class="mail-indicator"></span>
+          <span class="mail-address">xanderilham4@gmail.com</span>
+          <span class="mail-arrow">↗</span>
         </a>
       </div>
-    </section>
 
-  </main>
-
-  <!-- CAD Datasheet Project Inspector Drawer -->
-  <aside id="project-inspector-drawer" class="inspector-drawer">
-    <div class="inspector-header">
-      <div class="inspector-title-row">
-        <span style="color: var(--accent-terracotta); font-family: var(--font-mono); font-size: 14px;">◈</span>
-        <h3 class="inspector-h1">PROJECT SPECIFICATIONS</h3>
+      <div class="contact__right">
+        <div class="social-links-grid">
+          <a href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer" class="social-anchor magnetic">GITHUB @ILHAMXKYO ↗</a>
+          <a href="mailto:xanderilham4@gmail.com" class="social-anchor magnetic">EMAIL DIRECT ↗</a>
+        </div>
       </div>
-      <button class="inspector-close-btn">ESC CLOSE</button>
     </div>
-    <div class="inspector-body inspector-content">
-      <!-- Injected dynamically by inspector.js -->
-    </div>
-  </aside>
-  <div class="inspector-backdrop"></div>
+  </section>
 
-  <!-- KyoTerm Interactive Terminal Drawer -->
-  <aside id="terminal-drawer" class="terminal-drawer">
-    <div class="term-header">
-      <div class="term-title-block">
-        <span class="term-led"></span>
-        <span class="term-title-text">KYOTERM · ILHAMXKYO WORKSTATION SHELL</span>
-        <span class="term-shortcut-hint">Ctrl + ~</span>
-      </div>
-      <button class="term-close-btn">ESC CLOSE</button>
+  <!-- Footer Info -->
+  <footer class="site-footer">
+    <div class="footer-cell">
+      <span>ILHAM (@ILHAMXKYO) : AMBON, INDONESIA</span>
+      <span>SEMUA HAK CIPTA DILINDUNGI : 2026</span>
     </div>
-    <div class="term-output"></div>
-    <div class="term-input-row">
-      <span class="term-prompt">ilham@workstation:~$</span>
-      <input type="text" class="term-input" spellcheck="false" autocomplete="off" placeholder="Type 'help' or 'repos'..." />
+    <div class="footer-cell">
+      <span>WAKTU AMBON (WIT) : <b id="clockFooter">--:--</b></span>
+      <span>LATAR KANVAS : WEBGL EVENT HORIZON</span>
     </div>
-  </aside>
+    <div class="footer-cell footer-cell--right">
+      <span>ARSITEKTUR GERAK : LENIS + GSAP SCROLLTRIGGER</span>
+    </div>
+  </footer>
 
-  <!-- Advanced Motion Engineering: GSAP 3.12 and ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</main>
 
-  <!-- Application Bootstrap -->
-  <script type="module" src="js/app.js?v=2.5"></script>
+<!-- Skrip Vendor Lokal GSAP, ScrollTrigger, dan Lenis -->
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+
+<!-- Skrip Utama -->
+<script src="main.js"></script>
 </body>
 </html>
