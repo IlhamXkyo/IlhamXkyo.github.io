@@ -1,510 +1,670 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ilham (@IlhamXkyo) : Systems Architecture &amp; Developer Tools</title>
-<meta name="description" content="Personal portfolio of Ilham (@IlhamXkyo). Building resilient developer tools, automation systems, and high-performance web applications. Ambon, Indonesia. Zero runtime dependencies.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="canonical" href="https://ilhamxkyo.github.io/">
-
-<!-- Theme Color -->
-<meta name="theme-color" content="#040406">
-
-<!-- Open Graph -->
+<title>Ilham Xkyo — Full-Stack Web Enthusiast &amp; Builder of Useful Things</title>
+<meta name="description" content="Portfolio of Ilham Xkyo (@IlhamXkyo). Zero-dependency developer tools, interactive physics laboratories and full-stack web applications. 43 public repositories and counting.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:title" content="Ilham Xkyo — Signals &amp; Systems">
+<meta property="og:description" content="Full-stack web enthusiast building zero-dependency tools, interactive simulations and useful web apps.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ilhamxkyo.github.io/">
-<meta property="og:title" content="Ilham (@IlhamXkyo) : Systems Architecture &amp; Developer Tools">
-<meta property="og:description" content="Building resilient developer tools, automation systems, and high-performance web applications. Zero runtime dependencies.">
-<meta property="og:image" content="https://avatars.githubusercontent.com/u/263917511?v=4">
-
-<link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js');</script>
+<meta property="og:url" content="https://ilhamxkyo.github.io">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308080a'/%3E%3Cpath d='M32 8v48M8 32h48M15 15l34 34M49 15L15 49' stroke='%23d9ff4b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
 
-<!-- Preloader Layar Penuh -->
-<div class="preloader" id="preloader" aria-hidden="true">
-  <div class="preloader__top">
-    <span class="pl-tag">SYSTEMS ARCHITECTURE</span>
-    <span class="pl-tag">AMBON, ID</span>
+<a class="skip" href="#main">Skip to content</a>
+
+<noscript><style>
+  .loader,.cursor,.coords,.edge,.spotlight{display:none!important}
+  [data-reveal],.hero__title .line__in{opacity:1!important;transform:none!important}
+  .statement__text .w{opacity:1!important}
+  .craft__panel{grid-template-rows:1fr!important}
+</style></noscript>
+
+<!-- loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__top">
+    <span class="mono">ILHAM XKYO — PORTFOLIO</span>
+    <span class="mono">2026</span>
   </div>
-  <div class="preloader__center">
-    <div class="preloader__brand">
-      <span class="pl-word">ILHAM</span>
-      <span class="pl-sub">@ILHAMXKYO // DEVELOPER TOOLS</span>
+  <div class="loader__center">
+    <div class="loader__mark">
+      <span>MAKE</span>
+      <span>SOMETHING</span>
+      <span class="serif">useful.</span>
     </div>
-    <div class="preloader__number"><span id="plCount">00</span></div>
+    <div class="loader__count"><span id="loadNum">000</span><sup>%</sup></div>
   </div>
-  <div class="preloader__bottom">
-    <div class="preloader__line"><i id="plBar"></i></div>
-    <div class="preloader__meta">
-      <span>INITIALIZING SYSTEM RUNTIME</span>
-      <span>ZERO DEPENDENCY ARCHITECTURE</span>
-    </div>
-  </div>
+  <div class="loader__bar"><i id="loadBar"></i></div>
 </div>
 
-<!-- Lapisan Film Grain Halus Anti-Banding -->
+<!-- chrome -->
 <div class="grain" aria-hidden="true"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+<div class="scrollbar" aria-hidden="true"><i id="scrollFill"></i></div>
 
-<!-- Kursor Magnetik Halus -->
-<div class="cursor" id="cursor" aria-hidden="true">
-  <span class="cursor__dot"></span>
-  <span class="cursor__ring"></span>
-  <span class="cursor__label" id="cursorLabel"></span>
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__dot" id="cursorDot"></div>
+  <div class="cursor__ring" id="cursorRing"><span id="cursorLabel"></span></div>
 </div>
 
-<!-- Indikator Progres Gulir Halaman -->
-<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
-
-<!-- Navigasi Minimalis Studio -->
-<header class="site-header">
-  <a href="#top" class="header__brand" data-scroll>
-    <img src="https://avatars.githubusercontent.com/u/263917511?v=4" alt="Ilham" class="brand__avatar" width="24" height="24" />
-    <span class="brand__name">ILHAM<sup>@ILHAMXKYO</sup></span>
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="Ilham Xkyo — back to top">
+    <span class="nav__asterisk" aria-hidden="true">✳</span>
+    <span class="nav__name">ILHAM<span>/</span>XKYO</span>
   </a>
-
-  <nav class="header__nav" aria-label="Navigasi Utama">
-    <a href="#works" data-scroll><span>Karya</span><em>01</em></a>
-    <a href="#ethos" data-scroll><span>Etos</span><em>02</em></a>
-    <a href="#disciplines" data-scroll><span>Disiplin</span><em>03</em></a>
-    <a href="#contact" data-scroll><span>Kontak</span><em>04</em></a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#craft">Craft</a>
+    <a href="#work">Work</a>
+    <a href="#archive">Archive</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
   </nav>
-
-  <div class="header__status">
-    <span class="status-indicator"></span>
-    <span>TERBUKA UNTUK KOLABORASI 2026/2027</span>
+  <div class="nav__side">
+    <span class="nav__clock mono" id="clock" aria-label="Local time, UTC plus 9">--:--:-- <em>WIT</em></span>
+    <a class="nav__cta" href="https://github.com/IlhamXkyo" target="_blank" rel="noopener" data-magnetic>
+      <span>GitHub</span><span aria-hidden="true">↗</span>
+    </a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
   </div>
 </header>
 
-<main id="top">
+<div class="menu" id="menu" aria-hidden="true" inert>
+  <div class="menu__inner">
+    <a href="#about"><i>01</i>About</a>
+    <a href="#craft"><i>02</i>Craft</a>
+    <a href="#work"><i>03</i>Work</a>
+    <a href="#archive"><i>04</i>Archive</a>
+    <a href="#journey"><i>05</i>Journey</a>
+    <a href="#contact"><i>06</i>Contact</a>
+    <a class="menu__cta" href="https://github.com/IlhamXkyo" target="_blank" rel="noopener"><span>GitHub — @IlhamXkyo</span><span aria-hidden="true">↗</span></a>
+    <div class="menu__foot mono">43 REPOS — JAVASCRIPT / PYTHON / PHP</div>
+  </div>
+</div>
 
-  <!-- ======================================================================
-       HERO : BESPOKE WEBGL EVENT HORIZON SHADER
-       ====================================================================== -->
-  <section class="hero" id="hero">
-    <!-- WebGL Fluid Singularity Canvas -->
-    <canvas id="gl-canvas" class="hero__gl" aria-hidden="true"></canvas>
-    <div class="hero__vignette" aria-hidden="true"></div>
+<aside class="edge edge--left mono" aria-hidden="true">FULL-STACK WEB ENTHUSIAST — EST. 2026</aside>
+<aside class="edge edge--right mono" id="edgeScroll" aria-hidden="true"><span>SCROLL</span><i></i></aside>
+<div class="coords mono" aria-hidden="true"><span id="coordX">X 0000</span><span id="coordY">Y 0000</span></div>
 
-    <!-- Rel Kamera Sinematik Kiri -->
-    <div class="hero__rail hero__rail--left" aria-hidden="true">
-      <span>AMBON, ID</span>
-      <span>SYSTEM TELEMETRY</span>
-      <span>NODE_STDLIB ● ONLINE</span>
+<main id="main">
+
+<!-- hero -->
+<section class="hero" id="top">
+  <canvas class="hero__canvas" id="field" aria-hidden="true"></canvas>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <div class="hero__meta">
+      <span class="tag"><i class="pulse"></i>Open for collaboration</span>
+      <span class="mono dim">43 PUBLIC REPOS — 03 LANGUAGES</span>
     </div>
 
-    <div class="hero__content">
-      <div class="hero__eyebrow">
-        <span class="eyebrow__indicator"></span>
-        <span>ILHAM (@ILHAMXKYO) : SYSTEMS ARCHITECTURE &amp; DEVELOPER TOOLS</span>
-      </div>
+    <h1 class="hero__title" aria-label="Make something useful.">
+      <span class="line"><span class="line__in">MAKE</span></span>
+      <span class="line"><span class="line__in">SOMETHING</span></span>
+      <span class="line"><span class="line__in"><em class="serif">useful.</em></span></span>
+    </h1>
 
-      <h1 class="hero__headline" id="heroHeadline" aria-label="Ilham Systems">
-        <div class="title-line">
-          <span class="char" data-c="R">R</span>
-          <span class="char" data-c="E">E</span>
-          <span class="char" data-c="S">S</span>
-          <span class="char" data-c="I">I</span>
-          <span class="char" data-c="L">L</span>
-          <span class="char" data-c="I">I</span>
-          <span class="char" data-c="E">E</span>
-          <span class="char" data-c="N">N</span>
-          <span class="char" data-c="T">T</span>
-        </div>
-        <div class="title-line title-line--accent">
-          <span class="char" data-c="S">S</span>
-          <span class="char" data-c="Y">Y</span>
-          <span class="char" data-c="S">S</span>
-          <span class="char" data-c="T">T</span>
-          <span class="char" data-c="E">E</span>
-          <span class="char" data-c="M">M</span>
-          <span class="char" data-c="S">S</span>
-        </div>
-      </h1>
-
-      <div class="hero__footer-row">
-        <p class="hero__statement" data-reveal>
-          "Struggle, contend, and wriggle on." Merancang perangkat lunak deterministik,
-          utilitas CLI praktis, dan sistem aplikasi terbuka tanpa ketergantungan runtime berlebih.
-        </p>
-
-        <div class="hero__pill-group" data-reveal>
-          <span class="hero-pill">Zero Runtime Dependencies</span>
-          <span class="hero-pill">CLI &amp; OS Sockets</span>
-          <span class="hero-pill">Privacy Security</span>
-          <span class="hero-pill">Open Source MIT</span>
+    <div class="hero__foot">
+      <div class="hero__intro">
+        <p>I'm <strong>Ilham</strong> — a full-stack web enthusiast &amp; minimalist design lover. I build zero-dependency tools, interactive simulations, and web apps that make complex systems easier to see.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#work" data-magnetic data-cursor="Scroll"><span>Explore the work</span><span aria-hidden="true">↓</span></a>
+          <a class="btn" href="https://github.com/IlhamXkyo" target="_blank" rel="noopener" data-magnetic data-cursor="Open"><span>@IlhamXkyo</span><span aria-hidden="true">↗</span></a>
         </div>
       </div>
-    </div>
-
-    <!-- Indikator Gulir Bawah -->
-    <div class="hero__scroll-cue" aria-hidden="true">
-      <span>GULIR</span>
-      <span class="scroll-needle"></span>
-    </div>
-
-    <!-- Rel Kamera Sinematik Kanan (Jam Ambon WIT / WIB) -->
-    <div class="hero__rail hero__rail--right" aria-hidden="true">
-      <span>WAKTU AMBON <b id="clockHero">--:--:--</b></span>
-      <span>WIT (UTC+9)</span>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       TAPE MARQUEE : MULTI-TRACK SYSTEM STATEMENT
-       ====================================================================== -->
-  <div class="kinetic-ribbon" aria-hidden="true">
-    <div class="ribbon__track" id="ribbonTrack">
-      <span class="ribbon__item">PORTWARDEN <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">CODEMASK <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">SLOP-LENS <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">WARGA OS <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">AURUM SENTIMENT <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">ZERO RUNTIME DEPENDENCIES <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">NODE_STDLIB MASTERY <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">PORTWARDEN <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">CODEMASK <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">SLOP-LENS <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">WARGA OS <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">AURUM SENTIMENT <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">ZERO RUNTIME DEPENDENCIES <span class="ribbon__icon">◆</span></span>
-      <span class="ribbon__item">NODE_STDLIB MASTERY <span class="ribbon__icon">◆</span></span>
+      <div class="hero__id">
+        <span class="mono dim">IDENTITY</span>
+        <span class="hero__sign">Ilham<br>Xkyo</span>
+        <span class="mono">FULL-STACK / MOTION-MINDED</span>
+      </div>
     </div>
   </div>
 
-  <!-- ======================================================================
-       ETOS & INTRO : SCRUB HIGHLIGHT STATEMENT
-       ====================================================================== -->
-  <section class="section-ethos" id="ethos">
-    <div class="section-badge">
-      <span class="badge-num">(01)</span>
-      <span class="badge-title">Etos : Prinsip Rekayasa</span>
-      <span class="badge-divider"></span>
+  <div class="marquee marquee--hero" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Zero-dependency tooling</span><i>✦</i><span>AI context lenses</span><i>✦</i><span>Physics laboratories</span><i>✦</i><span>Full-stack web apps</span><i>✦</i><span>Touchless interfaces</span><i>✦</i>
+      <span>Zero-dependency tooling</span><i>✦</i><span>AI context lenses</span><i>✦</i><span>Physics laboratories</span><i>✦</i><span>Full-stack web apps</span><i>✦</i><span>Touchless interfaces</span><i>✦</i>
     </div>
+  </div>
+</section>
 
-    <!-- Kata demi kata menyala saat di-scroll -->
-    <p class="ethos__scrub-text" data-scrub-highlight>
-      Bagi Ilham (@IlhamXkyo), rekayasa perangkat lunak adalah tentang ketahanan, bukan sekadar
-      tumpukan abstraksi yang rapuh. Zero runtime dependencies, utilitas praktis, dan sistem
-      arsitektur terbuka yang dirancang khusus untuk bertahan lama di dunia nyata.
+<!-- statement -->
+<section class="statement" aria-label="Introduction">
+  <div class="statement__marquee">
+    <div class="marquee__track">
+      <span>HALO — I'M ILHAM</span><i>✳</i><span>HELLO — I'M ILHAM</span><i>✳</i><span>HALO — I'M ILHAM</span><i>✳</i><span>HELLO — I'M ILHAM</span><i>✳</i>
+    </div>
+  </div>
+  <div class="wrap statement__body">
+    <p class="statement__text" data-words>
+      A workshop of small instruments and loud ideas — built to make the invisible measurable, the abstract playable, and the complicated obvious.
     </p>
-
-    <!-- Grid 3 Kolom Filosofi Rekayasa -->
-    <div class="ethos__principles">
-      <div class="principle-col" data-reveal>
-        <div class="principle-idx">01 / RESILIENCE</div>
-        <h3>Zero Dependencies</h3>
-        <p>Memaksimalkan pustaka standar (Node.js stdlib, API Web resmi, OS bindings murni). Mencegah kerapuhan rantai pasokan software dan memastikan performa tetap instan selamanya.</p>
-      </div>
-
-      <div class="principle-col" data-reveal>
-        <div class="principle-idx">02 / DETERMINISM</div>
-        <h3>Sistem Praktis</h3>
-        <p>Menolak overengineering yang tidak bernilai guna. Setiap alat yang dibangun fokus menuntaskan masalah nyata developer: manajemen port, privasi kode AI, dan kecepatan kerja.</p>
-      </div>
-
-      <div class="principle-col" data-reveal>
-        <div class="principle-idx">03 / INTEGRITY</div>
-        <h3>Integritas Open Source</h3>
-        <p>Seluruh kode sumber tersedia transparan di GitHub dengan lisensi MIT. Menjunjung tinggi auditabilitas, ketiadaan telemetri invasif, dan kepemilikan lokal penuh.</p>
-      </div>
+    <div class="statement__meta">
+      <span class="mono dim">FIG. 00 — PHILOSOPHY</span>
+      <span class="mono">NO BLOAT / NO NOISE / NO UNNECESSARY PIXELS</span>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ======================================================================
-       SELECTED WORKS : HORIZONTAL PINNED GALLERY
-       ====================================================================== -->
-  <section class="section-works" id="works">
-    <div class="works__pin-container">
-      <div class="works__header-meta">
-        <div class="section-badge section-badge--tight">
-          <span class="badge-num">(02)</span>
-          <span class="badge-title">Karya Terpilih : Repositori &amp; Sistem</span>
-          <span class="badge-divider"></span>
-          <span class="badge-sub">Gulir Bawah untuk Eksplorasi Menyamping →</span>
+<!-- about -->
+<section class="section about" id="about" data-section>
+  <header class="sechead">
+    <span class="sechead__num mono">01</span>
+    <h2 class="sechead__title">About</h2>
+    <span class="sechead__note mono">THE HUMAN BEHIND THE COMMITS</span>
+  </header>
+
+  <div class="wrap about__grid">
+    <div class="about__copy">
+      <h3 class="about__lead" data-reveal>
+        I like making complex systems <em class="serif">legible</em>.
+      </h3>
+      <div class="about__body">
+        <p data-reveal style="--d:.05s">Halo, I'm Ilham — a full-stack web enthusiast from Indonesia who prefers minimal interfaces and maximal ideas. My GitHub is a workshop: <strong>43 public repositories</strong> built since February 2026, mostly in JavaScript, Python and PHP.</p>
+        <p data-reveal style="--d:.12s">Some are <strong>instruments</strong>: CLI lenses that measure what an LLM stream, an MCP server, or a piece of AI writing is actually doing. Some are <strong>laboratories</strong>: fluid, chaos, particle and audio simulations. Some are simply useful — a store, a comic reader, a keyboard you operate in mid-air.</p>
+        <p data-reveal style="--d:.18s">One rule runs through all of it: no unnecessary dependencies, no unnecessary pixels.</p>
+      </div>
+
+      <div class="about__stats">
+        <div class="stat" data-reveal>
+          <span class="stat__num"><span data-count="43">0</span></span>
+          <span class="stat__label mono">Public repos</span>
+        </div>
+        <div class="stat" data-reveal style="--d:.06s">
+          <span class="stat__num"><span data-count="3" data-pad="2">0</span></span>
+          <span class="stat__label mono">Core languages</span>
+        </div>
+        <div class="stat" data-reveal style="--d:.12s">
+          <span class="stat__num"><span data-count="9" data-pad="2">0</span></span>
+          <span class="stat__label mono">Months building</span>
+        </div>
+        <div class="stat" data-reveal style="--d:.18s">
+          <span class="stat__num"><span data-count="1" data-pad="2">0</span></span>
+          <span class="stat__label mono">GitHub star</span>
         </div>
       </div>
+    </div>
 
-      <!-- Rel Horizontal GSAP Pinned Track -->
-      <div class="works__horizontal-track" id="worksTrack">
+    <div class="about__side">
+      <div class="portrait" data-reveal data-tilt>
+        <div class="portrait__ring" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="circlePath" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs><text><textPath href="#circlePath">ILHAM XKYO — FULL-STACK — MINIMALIST — ILHAM XKYO — FULL-STACK — </textPath></text></svg>
+        </div>
+        <div class="portrait__img">
+          <img src="https://avatars.githubusercontent.com/u/263917511?v=4" alt="Ilham Xkyo" width="300" height="300" loading="lazy" onerror="this.classList.add('is-fail')">
+          <span class="portrait__initials" aria-hidden="true">IX</span>
+        </div>
+        <span class="portrait__cap mono">FIG. 01 — THE OPERATOR</span>
+      </div>
 
-        <!-- KARYA 01 : PORTWARDEN -->
-        <article class="work-panel" data-work-panel>
-          <div class="work-panel__stage" data-panel-stage>
-            <canvas class="panel-canvas" id="canvas-portwarden" width="720" height="450"></canvas>
-            <div class="stage-tag">CLI TOOL : REAL-TIME OS SOCKET BINDINGS</div>
-            <div class="stage-award">OPEN SOURCE</div>
+      <div class="terminal" data-reveal style="--d:.1s">
+        <div class="terminal__bar">
+          <span class="mono">ilham@workshop — zsh</span>
+          <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="terminal__body mono" id="terminal" data-type>
+          <div class="tline"><span class="tprompt">$</span> <span data-cmd="whoami"></span></div>
+          <div class="tline tout" data-out="ilhamxkyo"></div>
+          <div class="tline"><span class="tprompt">$</span> <span data-cmd="cat bio.txt"></span></div>
+          <div class="tline tout" data-out="&quot;just want to make something useful&quot;"></div>
+          <div class="tline"><span class="tprompt">$</span> <span data-cmd="ls stack/"></span></div>
+          <div class="tline tout" data-out="javascript  python  php  html  css"></div>
+          <div class="tline"><span class="tprompt">$</span> <span data-cmd="uptime"></span></div>
+          <div class="tline tout" data-out="since feb 2026 — still shipping"></div>
+          <div class="tline tline--cursor"><span class="tprompt">$</span> <span class="tcaret"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- craft -->
+<section class="section craft" id="craft" data-section>
+  <header class="sechead">
+    <span class="sechead__num mono">02</span>
+    <h2 class="sechead__title">Craft</h2>
+    <span class="sechead__note mono">WHAT I ACTUALLY BUILD</span>
+  </header>
+
+  <div class="wrap">
+    <p class="craft__intro" data-reveal>Four modes, one obsession: making the system visible. Hover a row to open it.</p>
+
+    <div class="craft__list">
+      <article class="craft__row" data-reveal tabindex="0">
+        <div class="craft__head">
+          <span class="craft__idx mono">01</span>
+          <h3 class="craft__name">Developer <em class="serif">tooling</em></h3>
+          <span class="craft__meta mono">05 REPOS</span>
+          <span class="craft__plus" aria-hidden="true"></span>
+        </div>
+        <div class="craft__panel">
+          <div class="craft__panelIn">
+            <p>Inspectors, profilers and linters for the AI-era toolchain — small CLIs with zero dependencies that tell you where your tokens, schemas and commits actually go.</p>
+            <ul class="tags mono">
+              <li>SSE</li><li>MCP</li><li>Context audit</li><li>Git hygiene</li><li>Stylometrics</li>
+            </ul>
+            <span class="craft__repos mono">sse-lens · mcp-lens · context-sentry · repoboost · slop-lens</span>
           </div>
-          <div class="work-panel__meta">
-            <span class="meta-index">01</span>
-            <div class="meta-main">
-              <h2 class="work-title">PortWarden CLI</h2>
-              <p class="work-desc">
-                Manajer tabrakan port jaringan dan pembersih proses daemon sistem operasi real-time. Membantu developer mendeteksi socket terikat tanpa dependensi eksternal.
-              </p>
-              <div class="work-disciplines">
-                <span>Node.js stdlib</span>
-                <span>OS Sockets</span>
-                <span>CLI Architecture</span>
-                <span>PowerShell Integration</span>
-              </div>
+        </div>
+      </article>
+
+      <article class="craft__row" data-reveal tabindex="0">
+        <div class="craft__head">
+          <span class="craft__idx mono">02</span>
+          <h3 class="craft__name">Interactive <em class="serif">simulation</em></h3>
+          <span class="craft__meta mono">06 REPOS</span>
+          <span class="craft__plus" aria-hidden="true"></span>
+        </div>
+        <div class="craft__panel">
+          <div class="craft__panelIn">
+            <p>Physics you can feel: Eulerian fluids, chaotic pendulums, emergent particle chemistry and procedural sound — all rendered in the browser with hand-written math.</p>
+            <ul class="tags mono">
+              <li>Canvas</li><li>Web Audio</li><li>Navier–Stokes</li><li>RK4</li><li>Three.js</li>
+            </ul>
+            <span class="craft__repos mono">aeroflow-lab · torsion-lab · BioGenesis · AetherPulse · PegRogue · NeonDrift</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="craft__row" data-reveal tabindex="0">
+        <div class="craft__head">
+          <span class="craft__idx mono">03</span>
+          <h3 class="craft__name">Web <em class="serif">applications</em></h3>
+          <span class="craft__meta mono">04 REPOS</span>
+          <span class="craft__plus" aria-hidden="true"></span>
+        </div>
+        <div class="craft__panel">
+          <div class="craft__panelIn">
+            <p>End-to-end products: authentication, catalogues, carts, order tracking and admin dashboards. Native PHP and MySQL when the brief asks for it, modern front-end when it doesn't.</p>
+            <ul class="tags mono">
+              <li>PHP</li><li>MySQL</li><li>Bootstrap 5</li><li>Auth</li><li>CRUD</li>
+            </ul>
+            <span class="craft__repos mono">roblox-store-task · sentimen-forex-web · neon-calculator · IlhamXkyo.github.io</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="craft__row" data-reveal tabindex="0">
+        <div class="craft__head">
+          <span class="craft__idx mono">04</span>
+          <h3 class="craft__name">Applied AI &amp; <em class="serif">vision</em></h3>
+          <span class="craft__meta mono">04 REPOS</span>
+          <span class="craft__plus" aria-hidden="true"></span>
+        </div>
+        <div class="craft__panel">
+          <div class="craft__panelIn">
+            <p>Models doing something useful in the browser: hand-gesture keyboards, Indonesian swipe decoding, instant speech, translation for live conversations.</p>
+            <ul class="tags mono">
+              <li>MediaPipe</li><li>TTS</li><li>Translation</li><li>Signal math</li><li>Python</li>
+            </ul>
+            <span class="craft__repos mono">air-swipe-keyboard-id · TRSLT_RL_KYO_v1 · comic-voice-reader · XAUUSD-Trading-Signal</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- work -->
+<section class="work" id="work" data-section>
+  <div class="work__pin">
+    <header class="sechead sechead--work">
+      <span class="sechead__num mono">03</span>
+      <h2 class="sechead__title">Selected work</h2>
+      <span class="sechead__note mono">HORIZONTAL — KEEP SCROLLING</span>
+    </header>
+
+    <div class="work__viewport">
+      <div class="work__track" id="workTrack">
+
+        <article class="card" data-accent="#d9ff4b" data-cursor="Open" data-tilt>
+          <a class="card__link" href="https://github.com/IlhamXkyo/sse-lens" target="_blank" rel="noopener" aria-label="sse-lens on GitHub">
+            <div class="card__art">
+              <span class="card__idx mono">01 / 07</span>
+              <span class="card__glyph" aria-hidden="true">≋</span>
+              <span class="card__scan" aria-hidden="true"></span>
+              <span class="card__lang mono"><i></i>JavaScript</span>
             </div>
-            <span class="meta-year">2026</span>
-          </div>
+            <div class="card__body">
+              <span class="card__cat mono">Developer tooling — 2026</span>
+              <h3 class="card__title">sse-lens</h3>
+              <p class="card__desc">A zero-dependency CLI that profiles and benchmarks Server-Sent Events and LLM streams — time-to-first-token, event cadence, stability.</p>
+              <ul class="tags mono"><li>CLI</li><li>LLM streaming</li><li>TTFT</li></ul>
+              <span class="card__cta">View repository <i aria-hidden="true">↗</i></span>
+            </div>
+          </a>
         </article>
 
-        <!-- KARYA 02 : CODEMASK -->
-        <article class="work-panel" data-work-panel>
-          <div class="work-panel__stage" data-panel-stage>
-            <canvas class="panel-canvas" id="canvas-codemask" width="720" height="450"></canvas>
-            <div class="stage-tag">SECURITY : BIDIRECTIONAL SYNTAX VAULT</div>
-            <div class="stage-award">ZERO-LEAK</div>
-          </div>
-          <div class="work-panel__meta">
-            <span class="meta-index">02</span>
-            <div class="meta-main">
-              <h2 class="work-title">CodeMask Vault</h2>
-              <p class="work-desc">
-                Mesin penyamar kredensial dan token rahasia dua arah untuk agen AI pengembang. Mengaburkan API key dan token privat sebelum keluar ke prompt publik.
-              </p>
-              <div class="work-disciplines">
-                <span>Deterministic AST</span>
-                <span>Cryptographic Tokenizer</span>
-                <span>AI Agent Guard</span>
-                <span>Local Vault</span>
-              </div>
+        <article class="card" data-accent="#9b8cff" data-cursor="Open" data-tilt>
+          <a class="card__link" href="https://github.com/IlhamXkyo/mcp-lens" target="_blank" rel="noopener" aria-label="mcp-lens on GitHub">
+            <div class="card__art">
+              <span class="card__idx mono">02 / 07</span>
+              <span class="card__glyph" aria-hidden="true">⌗</span>
+              <span class="card__scan" aria-hidden="true"></span>
+              <span class="card__lang mono"><i></i>JavaScript</span>
             </div>
-            <span class="meta-year">2026</span>
-          </div>
+            <div class="card__body">
+              <span class="card__cat mono">Developer tooling — 2026</span>
+              <h3 class="card__title">mcp-lens</h3>
+              <p class="card__desc">Inspects Model Context Protocol servers, profiles token weight and audits schema bloat before your agent pays for it.</p>
+              <ul class="tags mono"><li>MCP</li><li>JSON-RPC</li><li>Audit</li></ul>
+              <span class="card__cta">View repository <i aria-hidden="true">↗</i></span>
+            </div>
+          </a>
         </article>
 
-        <!-- KARYA 03 : SLOP-LENS -->
-        <article class="work-panel" data-work-panel>
-          <div class="work-panel__stage" data-panel-stage>
-            <canvas class="panel-canvas" id="canvas-sloplens" width="720" height="450"></canvas>
-            <div class="stage-tag">PROSE LINTER : CLIENT-SIDE CADENCE ANALYZER</div>
-            <div class="stage-award">ANTI-SLOP</div>
-          </div>
-          <div class="work-panel__meta">
-            <span class="meta-index">03</span>
-            <div class="meta-main">
-              <h2 class="work-title">Slop-Lens Linter</h2>
-              <p class="work-desc">
-                Penganalisis ritme tulisan dan pendeteksi pola klise teks generik AI secara instan di peramban. Bekerja 100% offline tanpa latensi panggilan server luar.
-              </p>
-              <div class="work-disciplines">
-                <span>Linguistic Cadence</span>
-                <span>Client-Side JS</span>
-                <span>Zero Latency</span>
-                <span>Pure Heuristics</span>
-              </div>
+        <article class="card" data-accent="#5ef2d6" data-cursor="Open" data-tilt>
+          <a class="card__link" href="https://github.com/IlhamXkyo/air-swipe-keyboard-id" target="_blank" rel="noopener" aria-label="air-swipe-keyboard-id on GitHub">
+            <div class="card__art">
+              <span class="card__idx mono">03 / 07</span>
+              <span class="card__glyph" aria-hidden="true">⌨</span>
+              <span class="card__scan" aria-hidden="true"></span>
+              <span class="card__lang mono"><i></i>Python</span>
             </div>
-            <span class="meta-year">2025</span>
-          </div>
+            <div class="card__body">
+              <span class="card__cat mono">Applied AI — 2026</span>
+              <h3 class="card__title">air-swipe<br>keyboard</h3>
+              <p class="card__desc">A floating QWERTY you type in mid-air: MediaPipe hand tracking, an Indonesian swipe-path decoder, instant text-to-speech.</p>
+              <ul class="tags mono"><li>MediaPipe</li><li>Swipe decoder</li><li>TTS</li></ul>
+              <span class="card__cta">View repository <i aria-hidden="true">↗</i></span>
+            </div>
+          </a>
         </article>
 
-        <!-- KARYA 04 : WARGA OS -->
-        <article class="work-panel" data-work-panel>
-          <div class="work-panel__stage" data-panel-stage>
-            <canvas class="panel-canvas" id="canvas-wargaos" width="720" height="450"></canvas>
-            <div class="stage-tag">OFFLINE SYSTEM : ISO A4 DOCUMENT SUITE</div>
-            <div class="stage-award">COMMUNITY</div>
-          </div>
-          <div class="work-panel__meta">
-            <span class="meta-index">04</span>
-            <div class="meta-main">
-              <h2 class="work-title">Warga OS Suite</h2>
-              <p class="work-desc">
-                Sistem administrasi kependudukan offline-first untuk sintesis dokumen format ISO A4 siap cetak. Membantu tata kelola data komunitas lokal tanpa server internet.
-              </p>
-              <div class="work-disciplines">
-                <span>Offline-First</span>
-                <span>Local Database</span>
-                <span>ISO A4 Layout Engine</span>
-                <span>PWA</span>
-              </div>
+        <article class="card" data-accent="#ff6b3d" data-cursor="Open" data-tilt>
+          <a class="card__link" href="https://github.com/IlhamXkyo/slop-lens" target="_blank" rel="noopener" aria-label="slop-lens on GitHub">
+            <div class="card__art">
+              <span class="card__idx mono">04 / 07</span>
+              <span class="card__glyph" aria-hidden="true">¶</span>
+              <span class="card__scan" aria-hidden="true"></span>
+              <span class="card__lang mono"><i></i>JavaScript</span>
             </div>
-            <span class="meta-year">2025</span>
-          </div>
+            <div class="card__body">
+              <span class="card__cat mono">Developer tooling — 2026</span>
+              <h3 class="card__title">slop-lens</h3>
+              <p class="card__desc">A real-time stylometrics inspector and heuristic linter for AI-flavoured writing. The first repo to earn a star.</p>
+              <ul class="tags mono"><li>Stylometrics</li><li>Linter</li><li>Writing</li></ul>
+              <span class="card__cta">View repository <i aria-hidden="true">↗</i></span>
+            </div>
+          </a>
         </article>
 
-        <!-- KARYA 05 : AURUM SENTIMENT -->
-        <article class="work-panel" data-work-panel>
-          <div class="work-panel__stage" data-panel-stage>
-            <canvas class="panel-canvas" id="canvas-aurum" width="720" height="450"></canvas>
-            <div class="stage-tag">ANALYTICS : LOCAL FINANCIAL SENTIMENT ENGINE</div>
-            <div class="stage-award">TELEMETRY</div>
-          </div>
-          <div class="work-panel__meta">
-            <span class="meta-index">05</span>
-            <div class="meta-main">
-              <h2 class="work-title">Aurum Financial Engine</h2>
-              <p class="work-desc">
-                Mesin analisis sentimen pasar finansial dan telemetri model AI lokal. Menghitung korelasi berita pasar saham langsung di perangkat pengguna secara privat.
-              </p>
-              <div class="work-disciplines">
-                <span>Local Analytics</span>
-                <span>Sentiment Vector</span>
-                <span>Market Telemetry</span>
-                <span>Private Computing</span>
-              </div>
+        <article class="card" data-accent="#6ea8ff" data-cursor="Open" data-tilt>
+          <a class="card__link" href="https://github.com/IlhamXkyo/aeroflow-lab" target="_blank" rel="noopener" aria-label="aeroflow-lab on GitHub">
+            <div class="card__art">
+              <span class="card__idx mono">05 / 07</span>
+              <span class="card__glyph" aria-hidden="true">≈</span>
+              <span class="card__scan" aria-hidden="true"></span>
+              <span class="card__lang mono"><i></i>JavaScript</span>
             </div>
-            <span class="meta-year">2024</span>
-          </div>
+            <div class="card__body">
+              <span class="card__cat mono">Simulation — 2026</span>
+              <h3 class="card__title">aeroflow-lab</h3>
+              <p class="card__desc">An interactive wind tunnel with Eulerian Navier–Stokes fluid telemetry and acoustic vortex shedding you can hear.</p>
+              <ul class="tags mono"><li>Fluid sim</li><li>Web Audio</li><li>Canvas</li></ul>
+              <span class="card__cta">View repository <i aria-hidden="true">↗</i></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-accent="#ff4d6d" data-cursor="Open" data-tilt>
+          <a class="card__link" href="https://github.com/IlhamXkyo/roblox-store-task" target="_blank" rel="noopener" aria-label="roblox-store-task on GitHub">
+            <div class="card__art">
+              <span class="card__idx mono">06 / 07</span>
+              <span class="card__glyph" aria-hidden="true">▚</span>
+              <span class="card__scan" aria-hidden="true"></span>
+              <span class="card__lang mono"><i></i>PHP</span>
+            </div>
+            <div class="card__body">
+              <span class="card__cat mono">Web application — 2026</span>
+              <h3 class="card__title">roblox<br>store</h3>
+              <p class="card__desc">A full e-commerce build in native PHP and MySQL: auth, catalogue, cart, order tracking, reviews and an admin CRUD dashboard.</p>
+              <ul class="tags mono"><li>PHP</li><li>MySQL</li><li>CSRF/XSS</li></ul>
+              <span class="card__cta">View repository <i aria-hidden="true">↗</i></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-accent="#ede9e0" data-cursor="Open" data-tilt>
+          <a class="card__link" href="https://github.com/IlhamXkyo/IlhamXkyo.github.io" target="_blank" rel="noopener" aria-label="Portfolio repository on GitHub">
+            <div class="card__art">
+              <span class="card__idx mono">07 / 07</span>
+              <span class="card__glyph" aria-hidden="true">✳</span>
+              <span class="card__scan" aria-hidden="true"></span>
+              <span class="card__lang mono"><i></i>JavaScript</span>
+            </div>
+            <div class="card__body">
+              <span class="card__cat mono">Web application — 2026</span>
+              <h3 class="card__title">the<br>portfolio</h3>
+              <p class="card__desc">The public home of the workshop — a living index of experiments, instruments and things built to be useful.</p>
+              <ul class="tags mono"><li>Front-end</li><li>Motion</li><li>Identity</li></ul>
+              <span class="card__cta">View repository <i aria-hidden="true">↗</i></span>
+            </div>
+          </a>
         </article>
 
       </div>
     </div>
-  </section>
 
-  <!-- ======================================================================
-       DISIPLIN & KAPABILITAS : INTERACTIVE ROW HOVER
-       ====================================================================== -->
-  <section class="section-disciplines" id="disciplines">
-    <div class="section-badge">
-      <span class="badge-num">(03)</span>
-      <span class="badge-title">Kapabilitas : Disiplin Rekayasa</span>
-      <span class="badge-divider"></span>
-    </div>
-
-    <div class="disciplines-list">
-      <div class="discipline-row" data-disc-row>
-        <span class="disc-num">01</span>
-        <span class="disc-title">Systems &amp; CLI Architecture</span>
-        <span class="disc-desc">Pembuatan alat pengembang command-line berkecepatan tinggi, manajemen soket OS, dan utilitas terminal.</span>
-        <span class="disc-arrow">↗</span>
-      </div>
-
-      <div class="discipline-row" data-disc-row>
-        <span class="disc-num">02</span>
-        <span class="disc-title">Developer Security &amp; AST Vault</span>
-        <span class="disc-desc">Penyamaran kredensial rahasia, audit rantai pasok software, dan isolasi token aman untuk workflow agen AI.</span>
-        <span class="disc-arrow">↗</span>
-      </div>
-
-      <div class="discipline-row" data-disc-row>
-        <span class="disc-num">03</span>
-        <span class="disc-title">Offline-First Desktop &amp; Web Apps</span>
-        <span class="disc-desc">Perancangan sistem mandiri tanpa dependensi cloud, pemrosesan dokumen lokal, dan arsitektur database peramban.</span>
-        <span class="disc-arrow">↗</span>
-      </div>
-
-      <div class="discipline-row" data-disc-row>
-        <span class="disc-num">04</span>
-        <span class="disc-title">High-Performance Kinetic UI</span>
-        <span class="disc-desc">Antarmuka web interaktif berstandar sinematik: akselerasi GPU WebGL, kurva fisika GSAP, dan momentum gulir Lenis.</span>
-        <span class="disc-arrow">↗</span>
-      </div>
-
-      <div class="discipline-row" data-disc-row>
-        <span class="disc-num">05</span>
-        <span class="disc-title">Workflow Automation &amp; Daemon Bridges</span>
-        <span class="disc-desc">Integrasi automasi sistem operasi, background watcher, dan jembatan kontrol C2 lokal yang deterministik.</span>
-        <span class="disc-arrow">↗</span>
+    <div class="work__hud">
+      <div class="work__progress"><i id="workFill"></i></div>
+      <div class="work__hudrow">
+        <span class="mono" id="workCounter">01 — 07</span>
+        <span class="mono dim">KEEP SCROLLING — THE WORK MOVES SIDEWAYS</span>
+        <span class="mono dim" id="workPct">000%</span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ======================================================================
-       METRIK TELEMETRI : 4-KOLOM COUNT-UP
-       ====================================================================== -->
-  <section class="section-telemetry">
-    <div class="telemetry-block" data-reveal>
-      <div class="telemetry-number">
-        <span class="counter-num" data-count="30">0</span><span class="counter-suffix">+</span>
+<!-- archive -->
+<section class="section archive" id="archive" data-section>
+  <header class="sechead">
+    <span class="sechead__num mono">04</span>
+    <h2 class="sechead__title">Archive</h2>
+    <span class="sechead__note mono">19 OF 43 PUBLIC REPOSITORIES</span>
+  </header>
+
+  <div class="wrap">
+    <div class="archive__top">
+      <p class="archive__intro" data-reveal>Everything is public, MIT-licensed and built in the open. This is the recent shelf — the full 43 live on GitHub.</p>
+      <div class="filters" role="group" aria-label="Filter repositories">
+        <button class="filter is-active" data-filter="all" aria-pressed="true">All <sup>19</sup></button>
+        <button class="filter" data-filter="tools" aria-pressed="false">Tooling <sup>5</sup></button>
+        <button class="filter" data-filter="sim" aria-pressed="false">Simulation <sup>6</sup></button>
+        <button class="filter" data-filter="web" aria-pressed="false">Web <sup>4</sup></button>
+        <button class="filter" data-filter="ai" aria-pressed="false">AI &amp; Audio <sup>4</sup></button>
       </div>
-      <div class="telemetry-label">Repositori Terbuka GitHub</div>
-      <div class="telemetry-sub">github.com/IlhamXkyo</div>
     </div>
 
-    <div class="telemetry-block" data-reveal>
-      <div class="telemetry-number">
-        <span class="counter-num" data-count="48">0</span>
+    <div class="archive__head mono" aria-hidden="true">
+      <span>IDX</span><span>REPOSITORY</span><span>STACK</span><span>YEAR</span><span>↗</span>
+    </div>
+    <div class="archive__list" id="archiveList" aria-live="polite"></div>
+
+    <div class="archive__foot">
+      <a class="btn btn--solid" href="https://github.com/IlhamXkyo?tab=repositories" target="_blank" rel="noopener" data-magnetic data-cursor="Open">
+        <span>All 43 repositories</span><span aria-hidden="true">↗</span>
+      </a>
+      <span class="mono dim">MIT LICENSED — BUILT IN PUBLIC</span>
+    </div>
+  </div>
+
+  <div class="peek" id="peek" aria-hidden="true">
+    <div class="peek__inner"><span class="mono" id="peekCat">TOOLING</span><strong id="peekName">repo</strong><span class="mono dim" id="peekLang">JavaScript</span></div>
+  </div>
+</section>
+
+<!-- journey -->
+<section class="section journey" id="journey" data-section>
+  <header class="sechead">
+    <span class="sechead__num mono">05</span>
+    <h2 class="sechead__title">Journey</h2>
+    <span class="sechead__note mono">FEB 2026 — NOW</span>
+  </header>
+
+  <div class="wrap journey__grid">
+    <div class="journey__side">
+      <h3 class="journey__title" data-reveal>Nine months,<br>forty-three<br><em class="serif">experiments.</em></h3>
+      <p class="journey__copy" data-reveal>No team, no framework, no shortcut. Just a public commit history that keeps getting denser.</p>
+
+      <div class="langs" data-reveal>
+        <span class="mono dim langs__cap">PRIMARY LANGUAGE MIX — APPROX.</span>
+        <div class="lang"><span class="mono">JavaScript</span><i><b style="--w:58%"></b></i><span class="mono dim">58%</span></div>
+        <div class="lang"><span class="mono">Python</span><i><b style="--w:19%"></b></i><span class="mono dim">19%</span></div>
+        <div class="lang"><span class="mono">PHP</span><i><b style="--w:10%"></b></i><span class="mono dim">10%</span></div>
+        <div class="lang"><span class="mono">CSS / HTML</span><i><b style="--w:13%"></b></i><span class="mono dim">13%</span></div>
       </div>
-      <div class="telemetry-label">Test Suites Otomatis Lulus</div>
-      <div class="telemetry-sub">Zero Defect Testing</div>
     </div>
 
-    <div class="telemetry-block" data-reveal>
-      <div class="telemetry-number">
-        <span class="counter-num" data-count="0">0</span>
-      </div>
-      <div class="telemetry-label">Runtime Dependencies Tambahan</div>
-      <div class="telemetry-sub">Murni Standar Node.js &amp; Web</div>
-    </div>
+    <ol class="timeline" id="timeline">
+      <li class="tl" data-reveal>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <span class="tl__date mono">FEB 2026</span>
+        <div class="tl__body">
+          <h4 class="tl__title">First signal</h4>
+          <p>The account opens with <em>neon-calculator</em> — a small, loud experiment. Curiosity, committed.</p>
+        </div>
+      </li>
+      <li class="tl" data-reveal>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <span class="tl__date mono">AUG 2026</span>
+        <div class="tl__body">
+          <h4 class="tl__title">Shipping for real</h4>
+          <p><em>roblox-store-task</em>: native PHP, MySQL, authentication, cart, tracking and admin CRUD — a campus project treated like a product.</p>
+        </div>
+      </li>
+      <li class="tl" data-reveal>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <span class="tl__date mono">SEP 2026</span>
+        <div class="tl__body">
+          <h4 class="tl__title">The laboratory</h4>
+          <p>Fluids, chaos, particles, sound and games: <em>BioGenesis</em>, <em>AetherPulse</em>, <em>PegRogue</em>, <em>NeonDrift</em>, <em>TRSLT</em>, <em>comic-voice-reader</em>.</p>
+        </div>
+      </li>
+      <li class="tl" data-reveal>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <span class="tl__date mono">OCT 2026</span>
+        <div class="tl__body">
+          <h4 class="tl__title">Instruments</h4>
+          <p>The <em>-lens</em> family begins: <em>slop-lens</em>, <em>repoboost</em>, <em>mcp-lens</em>, <em>context-sentry</em>. The portfolio goes live. Observation becomes a craft.</p>
+        </div>
+      </li>
+      <li class="tl" data-reveal>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <span class="tl__date mono">NOV 2026</span>
+        <div class="tl__body">
+          <h4 class="tl__title">Touchless</h4>
+          <p><em>sse-lens</em> and <em>air-swipe-keyboard-id</em>: streams measured, and a keyboard that floats in the air.</p>
+        </div>
+      </li>
+      <li class="tl tl--now" data-reveal>
+        <span class="tl__dot" aria-hidden="true"></span>
+        <span class="tl__date mono">NOW</span>
+        <div class="tl__body">
+          <h4 class="tl__title">Next <em class="serif">signal</em></h4>
+          <p>43 repositories and counting. The next one is probably already open in a tab.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
 
-    <div class="telemetry-block" data-reveal>
-      <div class="telemetry-number">
-        <span class="counter-num" data-count="100">0</span><span class="counter-suffix">%</span>
-      </div>
-      <div class="telemetry-label">Open Source Berlisensi MIT</div>
-      <div class="telemetry-sub">Bebas Dipakai Komunitas</div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       KONTAK : CINEMATIC OUTRO & MAGNETIC EMAIL
-       ====================================================================== -->
-  <section class="section-contact" id="contact">
-    <div class="section-badge">
-      <span class="badge-num">(04)</span>
-      <span class="badge-title">Inisiasi : Hubungi Ilham</span>
-      <span class="badge-divider"></span>
-    </div>
-
-    <h2 class="contact__giant-title" aria-label="Bangun Sistem Berdaya Tahan">
-      <span class="title-strip"><span class="strip-inner">LET US BUILD</span></span>
-      <span class="title-strip"><span class="strip-inner">WHAT <em>LASTS</em><span class="title-dot"></span></span></span>
+<!-- contact -->
+<section class="contact" id="contact" data-section>
+  <div class="contact__glow" aria-hidden="true"></div>
+  <div class="wrap contact__inner">
+    <span class="contact__kicker mono" data-reveal>06 — CONTACT</span>
+    <h2 class="contact__title">
+      <span class="line"><span class="line__in" data-reveal>LET'S MAKE</span></span>
+      <span class="line"><span class="line__in" data-reveal style="--d:.08s">SOMETHING</span></span>
+      <span class="line"><span class="line__in" data-reveal style="--d:.16s"><em class="serif">useful.</em></span></span>
     </h2>
+    <p class="contact__copy" data-reveal>Got a tool that should exist, a site that needs building, or an experiment that needs a co-conspirator? The inbox is GitHub.</p>
 
-    <div class="contact__content-grid">
-      <div class="contact__left">
-        <p class="contact-lead">
-          Terbuka untuk diskusi arsitektur perangkat lunak, kolaborasi utilitas open source,
-          atau perancangan sistem web berdaya tahan tinggi.
-        </p>
-
-        <a class="magnetic-mail-pill magnetic" href="mailto:xanderilham4@gmail.com">
-          <span class="mail-indicator"></span>
-          <span class="mail-address">xanderilham4@gmail.com</span>
-          <span class="mail-arrow">↗</span>
-        </a>
-      </div>
-
-      <div class="contact__right">
-        <div class="social-links-grid">
-          <a href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer" class="social-anchor magnetic">GITHUB @ILHAMXKYO ↗</a>
-          <a href="mailto:xanderilham4@gmail.com" class="social-anchor magnetic">EMAIL DIRECT ↗</a>
-        </div>
+    <div class="contact__actions" data-reveal>
+      <a class="magnet" href="https://github.com/IlhamXkyo" target="_blank" rel="noopener" data-magnetic data-cursor="Open">
+        <span class="magnet__ring" aria-hidden="true"></span>
+        <span class="magnet__label">Say hi<br>on GitHub <i aria-hidden="true">↗</i></span>
+      </a>
+      <div class="contact__links">
+        <a href="https://github.com/IlhamXkyo?tab=repositories" target="_blank" rel="noopener"><span class="mono">GitHub</span><span>43 repositories</span><i aria-hidden="true">↗</i></a>
+        <a href="https://ilhamxkyo.github.io" target="_blank" rel="noopener"><span class="mono">Website</span><span>ilhamxkyo.github.io</span><i aria-hidden="true">↗</i></a>
+        <a href="https://github.com/IlhamXkyo/sse-lens" target="_blank" rel="noopener"><span class="mono">Latest</span><span>sse-lens</span><i aria-hidden="true">↗</i></a>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Footer Info -->
-  <footer class="site-footer">
-    <div class="footer-cell">
-      <span>ILHAM (@ILHAMXKYO) : AMBON, INDONESIA</span>
-      <span>SEMUA HAK CIPTA DILINDUNGI : 2026</span>
+  <div class="marquee marquee--contact" aria-hidden="true">
+    <div class="marquee__track">
+      <span>OPEN FOR COLLABORATION</span><i>✳</i><span>MAKE SOMETHING USEFUL</span><i>✳</i><span>OPEN FOR COLLABORATION</span><i>✳</i><span>MAKE SOMETHING USEFUL</span><i>✳</i>
     </div>
-    <div class="footer-cell">
-      <span>WAKTU AMBON (WIT) : <b id="clockFooter">--:--</b></span>
-      <span>LATAR KANVAS : WEBGL EVENT HORIZON</span>
-    </div>
-    <div class="footer-cell footer-cell--right">
-      <span>ARSITEKTUR GERAK : LENIS + GSAP SCROLLTRIGGER</span>
-    </div>
-  </footer>
+  </div>
+</section>
 
 </main>
 
-<!-- Skrip Vendor Lokal GSAP, ScrollTrigger, dan Lenis -->
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <span class="footer__mark">ILHAM<span>/</span>XKYO</span>
+      <span class="mono dim">FULL-STACK WEB ENTHUSIAST<br>MINIMALIST DESIGN LOVER</span>
+    </div>
+    <div class="footer__col mono">
+      <span class="dim">INDEX</span>
+      <a href="#about">About</a>
+      <a href="#craft">Craft</a>
+      <a href="#work">Work</a>
+      <a href="#archive">Archive</a>
+      <a href="#journey">Journey</a>
+    </div>
+    <div class="footer__col mono">
+      <span class="dim">ELSEWHERE</span>
+      <a href="https://github.com/IlhamXkyo" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://ilhamxkyo.github.io" target="_blank" rel="noopener">Portfolio ↗</a>
+      <a href="https://github.com/IlhamXkyo/sse-lens" target="_blank" rel="noopener">sse-lens ↗</a>
+    </div>
+    <div class="footer__col mono">
+      <span class="dim">SYSTEM</span>
+      <span id="clockFoot">--:--:-- WIT</span>
+      <span>Vanilla HTML / CSS / JS</span>
+      <span>No trackers. No build.</span>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <span class="mono">© 2026 ILHAM XKYO</span>
+    <button class="footer__top mono" id="toTop" data-cursor="Top">BACK TO TOP ↑</button>
+    <span class="mono dim">PRESS <kbd>CTRL</kbd><kbd>K</kbd> TO NAVIGATE</span>
+  </div>
+</footer>
 
-<!-- Skrip Utama -->
-<script src="main.js"></script>
+<!-- command palette -->
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
+  <div class="palette__panel">
+    <div class="palette__search">
+      <span class="mono">⌘</span>
+      <input id="paletteInput" type="text" placeholder="Jump to a section or a repository…" autocomplete="off" spellcheck="false" aria-label="Search">
+      <kbd class="mono">ESC</kbd>
+    </div>
+    <div class="palette__list" id="paletteList" role="listbox" aria-label="Results"></div>
+    <div class="palette__foot mono"><span>↑↓ NAVIGATE</span><span>↵ OPEN</span><span>ESC CLOSE</span></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
