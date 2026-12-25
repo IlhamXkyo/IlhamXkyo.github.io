@@ -1,45 +1,39 @@
-# Ilham Xkyo — Signals & Systems
+# Ilham Xkyo | Systems Made Visible
 
-A hand-coded portfolio for **Ilham Xkyo** ([@IlhamXkyo](https://github.com/IlhamXkyo)), built entirely from the public GitHub profile and repository data.
+Hand-coded portfolio for **Ilham Xkyo** ([@IlhamXkyo](https://github.com/IlhamXkyo)), built from real public GitHub profile and repository data.
 
-No framework, no build step, no trackers. Just HTML, CSS, and vanilla JavaScript.
+No framework, no build step, no trackers. Pure HTML, CSS, and vanilla ES modules.
 
-## Run it
+## Run locally
 
-From this folder:
+Because the site uses native ES modules (`type="module"`), serve it over HTTP from this folder:
 
 ```bash
-python -m http.server 5177 --bind 127.0.0.1
+python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Then open **http://127.0.0.1:5177/**.
+Then open **http://127.0.0.1:8080/**.
 
-## What's inside
+## Structure
 
+```text
+index.html             semantic markup, native <details> accordion, native <dialog> modals
+DESIGN.md              token contract, APCA contrast table, grid, and interaction notes
+assets/css/main.css    dual-polarity tokens (Obsidian / Archival Paper), View Transitions, scroll-driven progress
+assets/js/data.js      GitHub profile, 7 featured case studies, 4 disciplines, 19 indexed repos, 6 milestones
+assets/js/specimens.js 60fps Canvas specimens (Aeroflow NACA 2412, SSE oscilloscope, RK4 chaos, MCP audit, Air-Swipe, Slop-Lens)
+assets/js/main.js      dialogs, command palette, View Transitions, search/filtering, WIT clock, optional Web Audio clicks
 ```
-index.html            structure + all real content
-assets/css/main.css   design system, layout, motion, responsive, reduced-motion
-assets/js/data.js     GitHub profile + 19 most recent repositories (public API, Nov 2026)
-assets/js/main.js     canvas field, cursor, reveals, horizontal work, filters, palette
-```
 
-## Interaction notes
+## Highlights
 
-- **Loader** counts in, then releases the page.
-- **Interactive particle field** in the hero reacts to the pointer.
-- **Custom cursor** with contextual labels (`data-cursor`), blended dot only.
-- **Magnetic buttons / tilt cards** on precise pointers.
-- **Scroll-driven horizontal work** section: the page pins while 7 project cards travel sideways (falls back to a grid on mobile and with `prefers-reduced-motion`).
-- **Archive filters** (All / Tooling / Simulation / Web / AI & Audio) with a floating repository preview on hover.
-- **Live terminal** in About types the real GitHub bio.
-- **Command palette**: `Ctrl`/`Cmd` + `K`, searchable across sections and repositories.
-- **Live clock** in WIT (UTC+9), scroll progress, active-section nav.
-- **Reduced motion**: all animation collapses to a static, fully readable layout.
-
-## Data
-
-Profile facts (43 public repos, 1 star, joined Feb 2026, JavaScript/Python/PHP) and repository descriptions are taken from the public GitHub API for `IlhamXkyo`. Archive lists the 19 most recently updated repositories out of 43; the rest link to GitHub.
+- **Hero Optical Bench (3 live modes):** Switch between `FLOW` (interactive NACA 2412 wind tunnel + optical reticle), `STREAM` (`sse-lens` token oscilloscope + burst injection), and `PHASE` (`torsion-lab` RK4 double-pendulum chaos orbit), complete with a WCAG `Pause`/`Play` control.
+- **7 bespoke live project specimens:** Each featured repository renders its own interactive/animated canvas plate and opens an in-site `<dialog>` case study with problem/approach notes, metrics, and one-click `git clone` copy.
+- **Dual polarity:** Switch smoothly between **Optical Obsidian** and **Archival Paper** via the View Transitions API.
+- **Native `<details>` Craft ledger & searchable Archive:** Filter all 19 indexed repositories by category or keyword, with an explicit empty state and reset control.
+- **Clickable Journey & Command Palette (`Ctrl`/`Cmd` + `K`):** Every repository mentioned across the Feb 2026 to Nov 2026 chronology links directly to GitHub; `Cmd+K` searches sections, case studies, repos, and quick actions.
+- **Accessible & battery-conscious:** Off-screen canvases pause automatically via `IntersectionObserver` and `visibilitychange`, APCA-calibrated contrast (`Lc 97 / 65 / 47`), keyboard `:focus-visible`, and `prefers-reduced-motion` support.
 
 ## Type
 
-Space Grotesk, Instrument Serif, and JetBrains Mono via Google Fonts (loaded non-blocking, with system fallbacks).
+Space Grotesk, Instrument Serif, and JetBrains Mono via Google Fonts with system fallbacks.

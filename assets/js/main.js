@@ -1,763 +1,714 @@
-/* ============================================================
-   ILHAM XKYO — interactions
-   Vanilla JS. No libraries. ~ one rAF loop for motion.
-   ============================================================ */
-(() => {
-  "use strict";
+import {
+  PROFILE,
+  SELECTED_WORK,
+  CRAFT_DISCIPLINES,
+  ARCHIVE_REPOS,
+  JOURNEY_MILESTONES
+} from "./data.js";
+import { createHeroBench, mountSpecimenCanvas } from "./specimens.js";
 
-  const doc = document;
-  const $ = (sel, ctx = doc) => ctx.querySelector(sel);
-  const $$ = (sel, ctx = doc) => Array.from(ctx.querySelectorAll(sel));
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, n) => a + (b - a) * n;
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const pad = (n, l = 2) => String(n).padStart(l, "0");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const data = window.PORTFOLIO_DATA || { repos: [], categories: {}, langs: {} };
+document.documentElement.classList.add("js-ready");
 
-  /* per-project accent colours */
-  $$(".card[data-accent]").forEach((card) => {
-    card.style.setProperty("--accent", card.dataset.accent);
-  });
+// Optional Web Audio micro-acoustics (muted by default; user opts in via header toggle)
+const soundEngine = (() => {
+  let enabled = false;
+  let audioCtx = null;
 
-  /* ---------------- clock ---------------- */
-  const clockEl = $("#clock");
-  const clockFoot = $("#clockFoot");
-  const timeFmt = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Jayapura",
-    hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-  });
-  const clock = () => {
-    const t = timeFmt.format(new Date());
-    if (clockEl) clockEl.innerHTML = `${t} <em>WIT</em>`;
-    if (clockFoot) clockFoot.textContent = `${t} WIT`;
+  function tick(freq = 640) {
+    if (!enabled || document.hidden) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.45, now + 0.018);
+      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.022);
+    } catch {
+      // AudioContext unavailable or restricted
+    }
+  }
+
+  return {
+    tick,
+    isEnabled: () => enabled,
+    toggle() {
+      enabled = !enabled;
+      if (enabled) tick(780);
+      return enabled;
+    }
   };
-  clock();
-  setInterval(clock, 1000);
-
-  /* ---------------- loader ---------------- */
-  const loader = $("#loader");
-  let ready = false;
-  function setReady() {
-    if (ready) return;
-    ready = true;
-    doc.body.classList.add("is-ready");
-  }
-  if (!loader || reduced) {
-    if (loader) loader.remove();
-    setReady();
-  } else {
-    doc.body.classList.add("is-locked");
-    const num = $("#loadNum");
-    const bar = $("#loadBar");
-    const t0 = performance.now();
-    const DUR = 1500;
-    let finished = false;
-
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      if (num) num.textContent = "100";
-      if (bar) bar.style.width = "100%";
-      setTimeout(() => {
-        loader.classList.add("is-done");
-        doc.body.classList.remove("is-locked");
-        setReady();
-        setTimeout(() => loader.remove(), 1300);
-      }, 160);
-    };
-
-    const frame = (now) => {
-      const k = clamp((now - t0) / DUR, 0, 1);
-      const eased = 1 - Math.pow(1 - k, 3);
-      const v = Math.round(eased * 100);
-      if (num) num.textContent = pad(v, 3);
-      if (bar) bar.style.width = v + "%";
-      if (k < 1) requestAnimationFrame(frame);
-      else finish();
-    };
-    requestAnimationFrame(frame);
-    setTimeout(() => { if (!finished && doc.body.classList.contains("is-locked")) finish(); }, 3200);
-  }
-
-  /* ---------------- cursor + spotlight + coords ---------------- */
-  const cursor = $(".cursor");
-  const dot = $("#cursorDot");
-  const ring = $("#cursorRing");
-  const cursorLabel = $("#cursorLabel");
-  const spot = $("#spotlight");
-  const coordX = $("#coordX");
-  const coordY = $("#coordY");
-  let pointerX = window.innerWidth / 2;
-  let pointerY = window.innerHeight / 2;
-  let ringX = pointerX;
-  let ringY = pointerY;
-  if (dot) dot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
-  if (ring) ring.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
-
-  if (finePointer && !reduced && cursor) {
-    doc.addEventListener("pointermove", (e) => {
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-      if (dot) dot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
-      if (coordX) coordX.textContent = "X " + pad(Math.round(pointerX), 4);
-      if (coordY) coordY.textContent = "Y " + pad(Math.round(pointerY), 4);
-    }, { passive: true });
-
-    const follow = () => {
-      ringX = lerp(ringX, pointerX, 0.18);
-      ringY = lerp(ringY, pointerY, 0.18);
-      if (ring) ring.style.transform = `translate3d(${ringX}px,${ringY}px,0) translate(-50%,-50%)`;
-      if (spot) {
-        doc.documentElement.style.setProperty("--mx", pointerX + "px");
-        doc.documentElement.style.setProperty("--my", pointerY + "px");
-      }
-      requestAnimationFrame(follow);
-    };
-    requestAnimationFrame(follow);
-
-    const activate = (el) => {
-      cursor.classList.add("is-active");
-      if (cursorLabel) cursorLabel.textContent = el.dataset.cursor || "Open";
-    };
-    const deactivate = () => cursor.classList.remove("is-active");
-
-    $$("[data-cursor]").forEach((el) => {
-      el.addEventListener("mouseenter", () => activate(el));
-      el.addEventListener("mouseleave", deactivate);
-      el.addEventListener("blur", deactivate);
-    });
-  }
-
-  /* ---------------- hero particle field ---------------- */
-  const canvas = $("#field");
-  if (canvas) {
-    const ctx = canvas.getContext("2d");
-    const hero = $(".hero");
-    let W = 0, H = 0, DPR = 1, parts = [], alive = true, started = false;
-    const mouse = { x: -9999, y: -9999 };
-
-    const seed = () => {
-      const count = reduced ? 0 : Math.round(clamp(W / 15, 32, 105));
-      parts = Array.from({ length: count }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: (Math.random() - 0.5) * 0.34,
-        r: Math.random() * 1.5 + 0.5,
-        a: Math.random() * 0.4 + 0.15
-      }));
-    };
-
-    const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      W = r.width;
-      H = r.height;
-      DPR = Math.min(window.devicePixelRatio || 1, 1.75);
-      canvas.width = Math.round(W * DPR);
-      canvas.height = Math.round(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      seed();
-      if (reduced) draw();
-    };
-
-    const draw = () => {
-      ctx.clearRect(0, 0, W, H);
-      if (!parts.length) return;
-
-      for (const p of parts) {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < 20000 && d2 > 0.01) {
-          const d = Math.sqrt(d2);
-          const force = (1 - d / 142) * 1.6;
-          p.vx += (dx / d) * force * 0.06;
-          p.vy += (dy / d) * force * 0.06;
-        }
-
-        p.vx *= 0.995;
-        p.vy *= 0.995;
-        p.vx = clamp(p.vx, -0.9, 0.9);
-        p.vy = clamp(p.vy, -0.9, 0.9);
-
-        if (p.x < -20) p.x = W + 20;
-        if (p.x > W + 20) p.x = -20;
-        if (p.y < -20) p.y = H + 20;
-        if (p.y > H + 20) p.y = -20;
-      }
-
-      ctx.lineWidth = 1;
-      for (let i = 0; i < parts.length; i++) {
-        const a = parts[i];
-        for (let j = i + 1; j < parts.length; j++) {
-          const b = parts[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < 15000) {
-            const alpha = (1 - d2 / 15000) * 0.14;
-            ctx.strokeStyle = `rgba(217,255,75,${alpha})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      for (const p of parts) {
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const near = dx * dx + dy * dy < 22000;
-        ctx.fillStyle = near ? "rgba(242,238,230,.85)" : `rgba(217,255,75,${p.a})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, near ? p.r * 1.6 : p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-
-    const loop = () => {
-      if (!alive) { started = false; return; }
-      draw();
-      requestAnimationFrame(loop);
-    };
-
-    const start = () => {
-      if (started || reduced) return;
-      started = true;
-      requestAnimationFrame(loop);
-    };
-
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-    start();
-
-    if (hero) {
-      new IntersectionObserver((entries) => {
-        alive = entries[0].isIntersecting && !doc.hidden;
-        if (alive) start();
-      }, { threshold: 0 }).observe(hero);
-
-      doc.addEventListener("visibilitychange", () => {
-        alive = !doc.hidden;
-        if (alive) start();
-      });
-    }
-
-    const heroEl = $(".hero");
-    heroEl.addEventListener("pointermove", (e) => {
-      const r = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
-    }, { passive: true });
-    heroEl.addEventListener("pointerleave", () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    });
-  }
-
-  /* ---------------- reveal on scroll ---------------- */
-  const revealIO = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        en.target.classList.add("in");
-        revealIO.unobserve(en.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-
-  $$("[data-reveal]").forEach((el) => revealIO.observe(el));
-
-  /* statement words */
-  const wordsEl = $("[data-words]");
-  if (wordsEl) {
-    const words = wordsEl.textContent.trim().split(/\s+/);
-    const accents = ["measurable,", "playable,", "obvious."];
-    wordsEl.innerHTML = words.map((w, i) => {
-      const accent = accents.includes(w) ? " accent" : "";
-      return `<span class="w${accent}" style="transition-delay:${(i * 0.035).toFixed(3)}s">${w}</span>`;
-    }).join(" ");
-    const io = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        wordsEl.classList.add("in");
-        io.disconnect();
-      }
-    }, { threshold: 0.35 });
-    io.observe(wordsEl);
-  }
-
-  /* ---------------- counters ---------------- */
-  const countIO = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const el = en.target;
-      countIO.unobserve(el);
-      const target = Number(el.dataset.count || 0);
-      const length = Number(el.dataset.pad || 0);
-      const dur = 1500;
-      const t0 = performance.now();
-      const tick = (now) => {
-        const k = clamp((now - t0) / dur, 0, 1);
-        const eased = 1 - Math.pow(1 - k, 4);
-        el.textContent = pad(Math.round(target * eased), length);
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      if (reduced) el.textContent = pad(target, length);
-      else requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.6 });
-  $$("[data-count]").forEach((el) => countIO.observe(el));
-
-  /* ---------------- terminal ---------------- */
-  const term = $("#terminal");
-  if (term) {
-    const cmds = $$("[data-cmd]", term);
-    const outs = $$(".tout", term);
-    const caret = $(".tline--cursor", term);
-    outs.forEach((o) => { o.style.visibility = "hidden"; o.textContent = ""; });
-    cmds.forEach((c) => { c.textContent = ""; });
-
-    const type = async () => {
-      if (reduced) {
-        cmds.forEach((c) => { c.textContent = c.dataset.cmd; });
-        outs.forEach((o) => { o.style.visibility = "visible"; o.textContent = o.dataset.out; });
-        return;
-      }
-      if (caret) caret.style.visibility = "hidden";
-      for (let i = 0; i < cmds.length; i++) {
-        const cmd = cmds[i];
-        const text = cmd.dataset.cmd || "";
-        for (let j = 0; j <= text.length; j++) {
-          cmd.textContent = text.slice(0, j);
-          await sleep(24);
-        }
-        const out = outs[i];
-        if (out) {
-          out.style.visibility = "visible";
-          const ot = out.dataset.out || "";
-          for (let k = 0; k <= ot.length; k++) {
-            out.textContent = ot.slice(0, k);
-            await sleep(5);
-          }
-        }
-        await sleep(240);
-      }
-      if (caret) caret.style.visibility = "visible";
-    };
-
-    let ran = false;
-    const termIO = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !ran) {
-        ran = true;
-        termIO.disconnect();
-        setTimeout(type, 260);
-      }
-    }, { threshold: 0.35 });
-    termIO.observe(term);
-  }
-
-  /* ---------------- magnetic + tilt ---------------- */
-  if (finePointer && !reduced) {
-    $$("[data-magnetic]").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const mx = e.clientX - r.left - r.width / 2;
-        const my = e.clientY - r.top - r.height / 2;
-        const scale = el.classList.contains("magnet") ? " scale(1.04)" : "";
-        el.style.transform = `translate(${mx * 0.16}px,${my * 0.22}px)${scale}`;
-      });
-      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-    });
-
-    $$("[data-tilt]").forEach((el) => {
-      const isCard = el.classList.contains("card");
-      if (isCard && window.innerWidth <= 900) return;
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transition = "transform .12s ease-out, border-color .5s, box-shadow .5s";
-        el.style.transform = `perspective(1100px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg) translateY(-3px)`;
-      });
-      el.addEventListener("pointerleave", () => {
-        el.style.transition = "transform .6s cubic-bezier(.22,1,.36,1), border-color .5s, box-shadow .5s";
-        el.style.transform = "";
-      });
-    });
-  }
-
-  /* ---------------- nav / menu ---------------- */
-  const nav = $("#nav");
-  const burger = $("#burger");
-  const menu = $("#menu");
-
-  const setMenu = (open) => {
-    if (!menu || !burger) return;
-    menu.classList.toggle("is-open", open);
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    menu.setAttribute("aria-hidden", String(!open));
-    menu.inert = !open;
-    doc.body.classList.toggle("is-locked", open || paletteOpen);
-  };
-
-  if (burger && menu) {
-    burger.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
-    $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
-  }
-
-  $$('a[href^="#"]').forEach((a) => {
-    a.addEventListener("click", (e) => {
-      const id = a.getAttribute("href");
-      if (!id || id === "#") return;
-      const target = $(id);
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-      history.replaceState(null, "", id);
-    });
-  });
-
-  /* ---------------- scroll loop ---------------- */
-  const scrollFill = $("#scrollFill");
-  const toTop = $("#toTop");
-  const heroTitle = $(".hero__title");
-  const heroGlow = $(".hero__glow");
-  const edgeScroll = $("#edgeScroll");
-  const timeline = $("#timeline");
-  const coordReadout = $(".coords");
-
-  const work = {
-    section: $("#work"),
-    track: $("#workTrack"),
-    fill: $("#workFill"),
-    counter: $("#workCounter"),
-    pct: $("#workPct"),
-    travel: 0,
-    cards: $$("#workTrack .card")
-  };
-
-  function layoutWork() {
-    if (!work.section || !work.track) return;
-    if (window.innerWidth <= 900 || reduced) {
-      work.travel = 0;
-      work.track.style.transform = "";
-      work.section.style.height = "";
-      if (work.fill) work.fill.style.transform = "scaleX(0)";
-      return;
-    }
-    work.section.style.height = "0px";
-    const travel = Math.max(0, work.track.scrollWidth - window.innerWidth);
-    work.travel = travel;
-    work.section.style.height = `${window.innerHeight + travel}px`;
-  }
-
-  function updateWork() {
-    if (!work.section || !work.track || !work.travel) return;
-    const rect = work.section.getBoundingClientRect();
-    const total = work.section.offsetHeight - window.innerHeight;
-    if (total <= 0) return;
-    const p = clamp(-rect.top / total, 0, 1);
-    work.track.style.transform = `translate3d(${(-p * work.travel).toFixed(2)}px,0,0)`;
-    if (work.fill) work.fill.style.transform = `scaleX(${p})`;
-    if (work.pct) work.pct.textContent = pad(Math.round(p * 100), 3) + "%";
-    if (work.counter) {
-      const active = clamp(Math.floor(p * work.cards.length) + 1, 1, work.cards.length);
-      work.counter.textContent = `${pad(active)} — ${pad(work.cards.length)}`;
-    }
-  }
-
-  function updateScroll() {
-    const y = window.scrollY;
-    const max = doc.documentElement.scrollHeight - window.innerHeight;
-    if (scrollFill) scrollFill.style.transform = `scaleX(${max > 0 ? clamp(y / max, 0, 1) : 0})`;
-    if (nav) nav.classList.toggle("is-scrolled", y > 30);
-    if (edgeScroll) edgeScroll.style.opacity = y > 120 ? "0" : "";
-    if (coordReadout) coordReadout.style.opacity = y > window.innerHeight * 0.55 ? "0" : "1";
-
-    if (!reduced && y < window.innerHeight * 1.2) {
-      if (heroTitle) heroTitle.style.transform = `translate3d(0,${(y * 0.1).toFixed(2)}px,0)`;
-      if (heroGlow) heroGlow.style.transform = `translate3d(0,${(y * 0.18).toFixed(2)}px,0)`;
-    }
-
-    updateWork();
-    updateActiveNav();
-
-    if (timeline) {
-      const r = timeline.getBoundingClientRect();
-      const p = clamp((window.innerHeight * 0.72 - r.top) / r.height, 0, 1);
-      timeline.style.setProperty("--tlp", p.toFixed(3));
-    }
-  }
-
-  let ticking = false;
-  window.addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      updateScroll();
-      ticking = false;
-    });
-  }, { passive: true });
-
-  window.addEventListener("resize", () => {
-    clearTimeout(window.__wresize);
-    window.__wresize = setTimeout(() => {
-      layoutWork();
-      updateScroll();
-    }, 160);
-  }, { passive: true });
-
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => { layoutWork(); updateScroll(); });
-
-  setTimeout(() => { layoutWork(); updateScroll(); }, 300);
-
-  if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
-
-  /* nav active link */
-  const navLinks = $$(".nav__links a");
-  const navSections = navLinks
-    .map((a) => ({ link: a, section: $(a.getAttribute("href")) }))
-    .filter((x) => x.section);
-
-  function updateActiveNav() {
-    if (!navSections.length) return;
-    let current = null;
-    for (const item of navSections) {
-      if (item.section.getBoundingClientRect().top <= window.innerHeight * 0.42) current = item.link;
-    }
-    navLinks.forEach((l) => l.classList.toggle("is-current", l === current));
-  }
-
-  /* ---------------- archive ---------------- */
-  const archiveList = $("#archiveList");
-  const peek = $("#peek");
-  const peekName = $("#peekName");
-  const peekLang = $("#peekLang");
-  const peekCat = $("#peekCat");
-
-  if (archiveList && data.repos.length) {
-    const frag = doc.createDocumentFragment();
-    data.repos.forEach((repo, i) => {
-      const a = doc.createElement("a");
-      a.className = "repo";
-      a.href = repo.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.dataset.cat = repo.cat;
-      a.dataset.cursor = "Open";
-      a.style.setProperty("--dot", (data.langs && data.langs[repo.lang]) || "#918d86");
-      a.setAttribute("aria-label", `${repo.name} on GitHub`);
-      a.innerHTML = `
-        <span class="repo__idx">${pad(i + 1)}</span>
-        <span class="repo__main">
-          <span class="repo__name">${repo.name}${repo.stars ? `<span class="repo__star">★ ${repo.stars}</span>` : ""}</span>
-          <span class="repo__desc">${repo.desc}</span>
-        </span>
-        <span class="repo__lang"><i></i>${repo.lang}</span>
-        <span class="repo__year">${repo.year}</span>
-        <span class="repo__arrow" aria-hidden="true">↗</span>`;
-      frag.appendChild(a);
-    });
-    archiveList.appendChild(frag);
-
-    const rows = $$(".repo", archiveList);
-    const filters = $$(".filter");
-    const archiveNote = $(".archive .sechead__note");
-
-    const applyFilter = (filter) => {
-      let shown = 0;
-      rows.forEach((row) => {
-        const match = filter === "all" || row.dataset.cat === filter;
-        if (match) {
-          shown++;
-          const idx = row.querySelector(".repo__idx");
-          if (idx) idx.textContent = pad(shown);
-          row.classList.remove("is-hidden");
-          requestAnimationFrame(() => row.classList.remove("is-out"));
-        } else {
-          row.classList.add("is-out");
-          setTimeout(() => row.classList.add("is-hidden"), 220);
-        }
-      });
-      if (archiveNote) archiveNote.textContent = `${shown} OF ${data.profile.repos} PUBLIC REPOSITORIES`;
-    };
-
-    filters.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filters.forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle("is-active", on);
-          b.setAttribute("aria-pressed", String(on));
-        });
-        applyFilter(btn.dataset.filter);
-      });
-    });
-
-    if (finePointer && peek) {
-      rows.forEach((row) => {
-        const repo = data.repos.find((r) => repoUrlMatches(r.url, row.href));
-        row.addEventListener("pointerenter", () => {
-          if (!repo) return;
-          if (peekName) peekName.textContent = repo.name;
-          if (peekLang) peekLang.textContent = repo.lang;
-          if (peekCat) peekCat.textContent = (data.categories[repo.cat] || {}).label || repo.cat;
-          peek.style.setProperty("--pc", (data.categories[repo.cat] || {}).color || "#d9ff4b");
-          peek.classList.add("is-on");
-        });
-        row.addEventListener("pointermove", (e) => {
-          peek.style.left = e.clientX + "px";
-          peek.style.top = e.clientY + "px";
-        });
-        row.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
-      });
-    }
-  }
-
-  function repoUrlMatches(a, b) {
-    return a.replace(/\/$/, "") === b.replace(/\/$/, "");
-  }
-
-  /* ---------------- command palette ---------------- */
-  const palette = $("#palette");
-  const paletteInput = $("#paletteInput");
-  const paletteList = $("#paletteList");
-  let paletteOpen = false;
-  let paletteItems = [];
-  let paletteSel = 0;
-
-  const paletteData = [
-    { label: "Introduction — back to top", kind: "Section", action: "scroll", target: "#top" },
-    { label: "About — the human behind the commits", kind: "Section", action: "scroll", target: "#about" },
-    { label: "Craft — what I actually build", kind: "Section", action: "scroll", target: "#craft" },
-    { label: "Selected work — horizontal showcase", kind: "Section", action: "scroll", target: "#work" },
-    { label: "Archive — 19 public repositories", kind: "Section", action: "scroll", target: "#archive" },    { label: "Journey — Feb 2026 to now", kind: "Section", action: "scroll", target: "#journey" },
-    { label: "Contact — make something useful", kind: "Section", action: "scroll", target: "#contact" },
-    { label: "GitHub — @IlhamXkyo", kind: "Link", action: "open", href: "https://github.com/IlhamXkyo" },
-    { label: "Portfolio website — ilhamxkyo.github.io", kind: "Link", action: "open", href: "https://ilhamxkyo.github.io" },
-    { label: "All 43 repositories", kind: "Link", action: "open", href: "https://github.com/IlhamXkyo?tab=repositories" }
-  ].concat((data.repos || []).map((r) => ({
-    label: r.name,
-    kind: (data.categories[r.cat] || {}).label || "Repo",
-    action: "open",
-    href: r.url
-  })));
-
-  function renderPalette(q = "") {
-    if (!paletteList) return;
-    const query = q.trim().toLowerCase();
-    paletteItems = paletteData.filter((item) =>
-      !query || item.label.toLowerCase().includes(query) || item.kind.toLowerCase().includes(query)
-    );
-    paletteSel = clamp(paletteSel, 0, Math.max(0, paletteItems.length - 1));
-    if (!paletteItems.length) {
-      paletteList.innerHTML = '<div class="palette__empty">NO SIGNAL — TRY ANOTHER QUERY</div>';
-      return;
-    }
-    paletteList.innerHTML = paletteItems.map((item, i) => `
-      <button class="palette__item${i === paletteSel ? " is-sel" : ""}" data-i="${i}" role="option" aria-selected="${i === paletteSel}">
-        <span class="pi">${pad(i + 1)}</span>
-        <span class="pt">${escapeHtml(item.label)}</span>
-        <span class="pk">${escapeHtml(item.kind)}</span>
-      </button>`).join("");
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
-  }
-
-  function openPalette() {
-    if (!palette) return;
-    paletteOpen = true;
-    palette.classList.add("is-open");
-    palette.setAttribute("aria-hidden", "false");
-    doc.body.classList.add("is-locked");
-    if (paletteInput) {
-      paletteInput.value = "";
-      paletteSel = 0;
-      renderPalette("");
-      setTimeout(() => paletteInput.focus(), 60);
-    }
-  }
-
-  function closePalette() {
-    if (!palette) return;
-    paletteOpen = false;
-    palette.classList.remove("is-open");
-    palette.setAttribute("aria-hidden", "true");
-    if (!(menu && menu.classList.contains("is-open"))) doc.body.classList.remove("is-locked");
-  }
-
-  function execPalette(item) {
-    if (!item) return;
-    closePalette();
-    if (item.action === "scroll") {
-      const target = $(item.target);
-      if (target) setTimeout(() => target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }), 80);
-    } else if (item.action === "open" && item.href) {
-      window.open(item.href, "_blank", "noopener");
-    }
-  }
-
-  if (palette) {
-    doc.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        paletteOpen ? closePalette() : openPalette();
-      }
-      if (e.key === "Escape") {
-        if (paletteOpen) closePalette();
-        if (menu && menu.classList.contains("is-open")) setMenu(false);
-      }
-    });
-
-    palette.addEventListener("click", (e) => {
-      if (e.target === palette) closePalette();
-    });
-
-    if (paletteList) {
-      paletteList.addEventListener("click", (e) => {
-        const btn = e.target.closest(".palette__item");
-        if (!btn) return;
-        execPalette(paletteItems[Number(btn.dataset.i)]);
-      });
-      paletteList.addEventListener("pointermove", (e) => {
-        const btn = e.target.closest(".palette__item");
-        if (!btn) return;
-        const i = Number(btn.dataset.i);
-        if (i === paletteSel) return;
-        paletteSel = i;
-        $$(".palette__item", paletteList).forEach((el) => {
-          const on = Number(el.dataset.i) === i;
-          el.classList.toggle("is-sel", on);
-          el.setAttribute("aria-selected", String(on));
-        });
-      });
-    }
-
-    if (paletteInput) {
-      paletteInput.addEventListener("input", () => { paletteSel = 0; renderPalette(paletteInput.value); });
-      paletteInput.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          paletteSel = clamp(paletteSel + 1, 0, paletteItems.length - 1);
-          renderPalette(paletteInput.value);
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          paletteSel = clamp(paletteSel - 1, 0, paletteItems.length - 1);
-          renderPalette(paletteInput.value);
-        } else if (e.key === "Enter") {
-          e.preventDefault();
-          execPalette(paletteItems[paletteSel]);
-        }
-      });
-    }
-  }
-
-  updateScroll();
 })();
+
+// Toast feedback helper
+const toastEl = document.getElementById("toast");
+let toastTimer = 0;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.hidden = true;
+  }, 2200);
+}
+
+// Live WIT (Asia/Jayapura) clock
+const witClockEl = document.getElementById("wit-clock");
+const footerClockEl = document.getElementById("footer-clock");
+function updateClocks() {
+  try {
+    const now = new Date();
+    const hhmm = new Intl.DateTimeFormat("en-GB", {
+      timeZone: PROFILE.timezone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).format(now);
+    const full = new Intl.DateTimeFormat("en-GB", {
+      timeZone: PROFILE.timezone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).format(now);
+    witClockEl.textContent = `${hhmm} ${PROFILE.timezoneLabel}`;
+    footerClockEl.textContent = `${full} ${PROFILE.timezoneLabel}`;
+  } catch {
+    witClockEl.textContent = "WIT (UTC+9)";
+  }
+}
+updateClocks();
+setInterval(updateClocks, 1000);
+
+// Scroll progress fallback for browsers lacking CSS animation-timeline: scroll()
+if (!window.CSS?.supports?.("animation-timeline", "scroll()")) {
+  const progressBar = document.getElementById("scroll-progress");
+  const updateScroll = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+  };
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+}
+
+// Top-layer dialog discrete display exit fallback (modern-web-guidance: animate-to-from-top-layer)
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+}
+
+async function closeTopLayer(dialog) {
+  if (!dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute("data-closing", "");
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((resolve) => setTimeout(resolve, 600))
+      ]);
+    }
+    if (!dialog.hasAttribute("data-closing")) return;
+    dialog.removeAttribute("data-closing");
+  }
+  dialog.close();
+}
+
+// Bounding-box light-dismiss fallback when <dialog closedby="any"> is unsupported
+function wireDialogDismissFallback(dialog) {
+  dialog.addEventListener("cancel", (event) => {
+    if (!supportsTopLayerExit()) {
+      event.preventDefault();
+      closeTopLayer(dialog);
+    }
+  });
+  dialog.addEventListener("close", () => {
+    dialog.returnValue = "";
+  });
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && isOutside(e)) closeTopLayer(dialog);
+    });
+  }
+}
+
+// Theme polarity switch with native View Transitions API
+const themeBtn = document.getElementById("theme-toggle");
+function toggleTheme() {
+  const root = document.documentElement;
+  const next =
+    root.getAttribute("data-archetype") === "optical-obsidian"
+      ? "archival-paper"
+      : "optical-obsidian";
+  const apply = () => {
+    root.setAttribute("data-archetype", next);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", next === "archival-paper" ? "#f4f1ea" : "#0b0b0d");
+    themeBtn.setAttribute(
+      "aria-label",
+      next === "archival-paper" ? "Switch to obsidian dark theme" : "Switch to archival paper light theme"
+    );
+  };
+  soundEngine.tick(720);
+  if (document.startViewTransition) {
+    document.startViewTransition(apply);
+  } else {
+    apply();
+  }
+}
+themeBtn.addEventListener("click", toggleTheme);
+
+const soundBtn = document.getElementById("sound-toggle");
+soundBtn.addEventListener("click", () => {
+  const on = soundEngine.toggle();
+  soundBtn.setAttribute("aria-pressed", String(on));
+  soundBtn.setAttribute("aria-label", on ? "Mute mechanical click sound" : "Enable mechanical click sound");
+  showToast(on ? "Mechanical audio enabled" : "Audio muted");
+});
+
+// Mobile navigation drawer
+const mobileTrigger = document.getElementById("mobile-menu-trigger");
+const mobileDrawer = document.getElementById("mobile-drawer");
+function setMobileMenu(open) {
+  mobileDrawer.hidden = !open;
+  mobileTrigger.setAttribute("aria-expanded", String(open));
+  mobileTrigger.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+}
+mobileTrigger.addEventListener("click", () => {
+  soundEngine.tick(580);
+  setMobileMenu(mobileDrawer.hidden);
+});
+mobileDrawer.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMobileMenu(false));
+});
+
+// Mount Hero Optical Bench
+const heroBench = createHeroBench({
+  canvas: document.getElementById("hero-canvas"),
+  captionEl: document.getElementById("bench-caption"),
+  actionBtn: document.getElementById("bench-action-btn"),
+  pauseBtn: document.getElementById("bench-pause-btn"),
+  readouts: [
+    document.getElementById("readout-a"),
+    document.getElementById("readout-b"),
+    document.getElementById("readout-c")
+  ],
+  onInteract: () => soundEngine.tick(520)
+});
+
+document.querySelectorAll("[data-bench-mode]").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const mode = tab.getAttribute("data-bench-mode");
+    document.querySelectorAll("[data-bench-mode]").forEach((t) => {
+      t.setAttribute("aria-selected", String(t === tab));
+    });
+    soundEngine.tick(680);
+    heroBench.setMode(mode);
+  });
+});
+
+// Case Study Native Modal Dialog
+const caseDialog = document.getElementById("case-dialog");
+const caseCanvas = document.getElementById("case-canvas");
+const caseKicker = document.getElementById("case-kicker");
+const caseTitle = document.getElementById("case-title");
+const caseHint = document.getElementById("case-hint");
+const caseMetrics = document.getElementById("case-metrics");
+const caseProblem = document.getElementById("case-problem");
+const caseApproach = document.getElementById("case-approach");
+const caseTags = document.getElementById("case-tags");
+const caseRepoLink = document.getElementById("case-repo-link");
+const caseCopyBtn = document.getElementById("case-copy-clone");
+let activeCaseRenderer = null;
+let activeCloneCmd = "";
+
+wireDialogDismissFallback(caseDialog);
+document.getElementById("case-close").addEventListener("click", () => {
+  soundEngine.tick(460);
+  closeTopLayer(caseDialog);
+});
+caseDialog.addEventListener("close", () => {
+  if (activeCaseRenderer) {
+    activeCaseRenderer.destroy();
+    activeCaseRenderer = null;
+  }
+});
+
+caseCopyBtn.addEventListener("click", async () => {
+  if (!activeCloneCmd) return;
+  soundEngine.tick(740);
+  try {
+    await navigator.clipboard.writeText(activeCloneCmd);
+    caseCopyBtn.setAttribute("data-state", "copied");
+    caseCopyBtn.textContent = "Copied git clone";
+    showToast("Clone command copied");
+    setTimeout(() => {
+      caseCopyBtn.setAttribute("data-state", "idle");
+      caseCopyBtn.textContent = "Copy git clone";
+    }, 1800);
+  } catch {
+    showToast(activeCloneCmd);
+  }
+});
+
+function openCaseStudy(workId) {
+  const item = SELECTED_WORK.find((w) => w.id === workId);
+  if (!item) return;
+  soundEngine.tick(620);
+
+  caseKicker.textContent = `${item.index} · ${item.category} · ${item.year}`;
+  caseTitle.textContent = item.title;
+  caseHint.textContent = item.specimenHint;
+  caseProblem.textContent = item.problem;
+  caseApproach.textContent = item.approach;
+  caseRepoLink.href = item.repoUrl;
+  activeCloneCmd = item.cloneCmd;
+  caseCopyBtn.setAttribute("data-state", "idle");
+  caseCopyBtn.textContent = "Copy git clone";
+
+  caseMetrics.innerHTML = item.metrics
+    .map((m) => `<div><dt>${m.label}</dt><dd>${m.value}</dd></div>`)
+    .join("");
+  caseTags.innerHTML = item.tags.map((tag) => `<span class="plate-tag">${tag}</span>`).join("");
+
+  if (activeCaseRenderer) activeCaseRenderer.destroy();
+  caseDialog.showModal();
+  requestAnimationFrame(() => {
+    activeCaseRenderer = mountSpecimenCanvas(caseCanvas, item.id);
+  });
+}
+
+// Render Section 2: Selected Work Live Exhibition Grid
+const workGrid = document.getElementById("work-grid");
+SELECTED_WORK.forEach((item, idx) => {
+  const article = document.createElement("article");
+  const layoutClass =
+    idx === 0 || idx === 3 ? "is-wide" : idx === 1 || idx === 2 ? "is-pair" : "";
+  article.className = `specimen-plate reveal ${layoutClass}`.trim();
+
+  const starMarkup = item.stars ? `<span class="plate-star">&#9733; ${item.stars}</span>` : "";
+  const slopToggleMarkup =
+    item.id === "slop-lens"
+      ? `<button type="button" class="plate-slop-toggle mono" data-slop-toggle>Sample: AI</button>`
+      : "";
+
+  article.innerHTML = `
+    <div class="plate-stage" data-open-case="${item.id}" title="${item.specimenHint}">
+      <canvas class="plate-canvas" aria-label="${item.title} interactive visual specimen"></canvas>
+      ${slopToggleMarkup}
+    </div>
+    <div class="plate-meta">
+      <div class="plate-top mono">
+        <span>${item.index} &middot; ${item.category}</span>
+        <span>${item.language} ${starMarkup}</span>
+      </div>
+      <h3 class="plate-title">${item.title}</h3>
+      <p class="plate-subtitle">${item.subtitle}</p>
+      <p class="plate-desc">${item.summary}</p>
+      <div class="plate-foot">
+        <div class="plate-tags mono">
+          ${item.tags.slice(0, 3).map((t) => `<span class="plate-tag">${t}</span>`).join("")}
+        </div>
+        <button type="button" class="plate-open-btn mono" data-open-case="${item.id}">Inspect</button>
+      </div>
+    </div>
+  `;
+
+  workGrid.appendChild(article);
+
+  const canvas = article.querySelector("canvas");
+  const controller = mountSpecimenCanvas(canvas, item.id);
+
+  const slopBtn = article.querySelector("[data-slop-toggle]");
+  if (slopBtn) {
+    slopBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      soundEngine.tick(700);
+      const next = controller.toggleSlopMode();
+      slopBtn.textContent = next === "ai" ? "Sample: AI" : "Sample: Human";
+    });
+  }
+
+  article.querySelectorAll("[data-open-case]").forEach((trigger) => {
+    trigger.addEventListener("click", () => openCaseStudy(item.id));
+  });
+});
+
+// Render Section 3: Native <details> Craft Accordion
+const craftList = document.getElementById("craft-list");
+CRAFT_DISCIPLINES.forEach((disc, idx) => {
+  const details = document.createElement("details");
+  details.className = "craft-item reveal";
+  if (idx === 0) details.open = true;
+
+  details.innerHTML = `
+    <summary class="craft-summary">
+      <span class="craft-idx mono tabular">${disc.index}</span>
+      <span class="craft-name">${disc.title}</span>
+      <span class="craft-count mono tabular">${disc.count}</span>
+    </summary>
+    <div class="craft-panel">
+      <div>
+        <p class="craft-summary-text">${disc.summary}</p>
+        <div class="craft-caps mono">
+          ${disc.capabilities.map((c) => `<span class="craft-cap">${c}</span>`).join("")}
+        </div>
+      </div>
+      <div class="craft-repos-wrap">
+        <span class="craft-repos-label mono">REPOSITORIES</span>
+        <div class="craft-repos">
+          ${disc.repos
+            .map(
+              (r) =>
+                `<a class="repo-link-chip mono" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name} <span aria-hidden="true">&#8599;</span></a>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+  details.addEventListener("toggle", () => soundEngine.tick(540));
+  craftList.appendChild(details);
+});
+
+// Render Section 4: Filterable Living Archive with View Transitions + Empty State
+const archiveList = document.getElementById("archive-list");
+const archiveEmpty = document.getElementById("archive-empty");
+const archiveSearch = document.getElementById("archive-search-input");
+const archiveFilters = document.getElementById("archive-filters");
+let currentFilter = "all";
+let currentQuery = "";
+
+function renderArchiveDOM() {
+  const q = currentQuery.trim().toLowerCase();
+  const filtered = ARCHIVE_REPOS.filter((repo) => {
+    const catOk = currentFilter === "all" || repo.cat === currentFilter;
+    if (!catOk) return false;
+    if (!q) return true;
+    return (
+      repo.title.toLowerCase().includes(q) ||
+      repo.description.toLowerCase().includes(q) ||
+      repo.language.toLowerCase().includes(q) ||
+      repo.categoryLabel.toLowerCase().includes(q)
+    );
+  });
+
+  archiveList.setAttribute("data-state", filtered.length === 0 ? "empty" : "ready");
+  archiveEmpty.hidden = filtered.length > 0;
+  archiveList.innerHTML = filtered
+    .map((repo) => {
+      const star = repo.stars ? `<span class="archive-star mono">&#9733; ${repo.stars}</span>` : "";
+      return `
+        <a class="archive-row" href="${repo.url}" target="_blank" rel="noopener noreferrer">
+          <span class="archive-idx mono tabular">${repo.index}</span>
+          <span class="archive-name">${repo.title}${star}</span>
+          <p class="archive-desc">${repo.description}</p>
+          <span class="archive-lang mono">${repo.language}</span>
+          <span class="archive-cat mono">${repo.categoryLabel}</span>
+          <span class="archive-arrow mono" aria-hidden="true">&#8599;</span>
+        </a>
+      `;
+    })
+    .join("");
+}
+
+function updateArchive(useTransition = false) {
+  if (useTransition && document.startViewTransition) {
+    document.startViewTransition(() => renderArchiveDOM());
+  } else {
+    renderArchiveDOM();
+  }
+}
+
+archiveFilters.querySelectorAll("[data-filter]").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    currentFilter = tab.getAttribute("data-filter");
+    archiveFilters.querySelectorAll("[data-filter]").forEach((t) => {
+      t.setAttribute("aria-selected", String(t === tab));
+    });
+    soundEngine.tick(620);
+    updateArchive(true);
+  });
+});
+
+archiveSearch.addEventListener("input", (e) => {
+  currentQuery = e.target.value;
+  updateArchive(false);
+});
+
+document.getElementById("archive-reset-btn").addEventListener("click", () => {
+  currentFilter = "all";
+  currentQuery = "";
+  archiveSearch.value = "";
+  archiveFilters.querySelectorAll("[data-filter]").forEach((t) => {
+    t.setAttribute("aria-selected", String(t.getAttribute("data-filter") === "all"));
+  });
+  soundEngine.tick(640);
+  updateArchive(true);
+  archiveSearch.focus();
+});
+
+renderArchiveDOM();
+
+// Render Section 5: About & Clickable Journey
+document.getElementById("about-paragraphs").innerHTML = PROFILE.aboutParagraphs
+  .map((p) => `<p>${p}</p>`)
+  .join("");
+
+document.getElementById("about-stats").innerHTML = PROFILE.stats
+  .map((s) => `<div class="stat-cell"><dd>${s.value}</dd><dt>${s.label}</dt></div>`)
+  .join("");
+
+const langColors = ["#ff5a1f", "#34d399", "#f2efe9", "#8c877e"];
+document.getElementById("lang-bar").innerHTML = PROFILE.languageMix
+  .map(
+    (l, i) =>
+      `<span class="lang-seg" style="width:${l.percent}%;background:${langColors[i % langColors.length]}"></span>`
+  )
+  .join("");
+
+document.getElementById("lang-legend").innerHTML = PROFILE.languageMix
+  .map(
+    (l, i) =>
+      `<li><span class="lang-swatch" style="background:${langColors[i % langColors.length]}"></span>${l.language} ${l.percent}%</li>`
+  )
+  .join("");
+
+document.getElementById("journey-list").innerHTML = JOURNEY_MILESTONES.map(
+  (m) => `
+    <li class="timeline-item reveal">
+      <span class="timeline-date mono tabular">${m.date}</span>
+      <div>
+        <h4 class="timeline-title">${m.title}</h4>
+        <p class="timeline-text">${m.text}</p>
+        <div class="timeline-links">
+          ${m.links
+            .map(
+              (l) =>
+                `<a class="repo-link-chip mono" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} <span aria-hidden="true">&#8599;</span></a>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </li>
+  `
+).join("");
+
+// Copy profile URL & Back to top
+const copyProfileBtn = document.getElementById("copy-profile-btn");
+copyProfileBtn.addEventListener("click", async () => {
+  soundEngine.tick(720);
+  try {
+    await navigator.clipboard.writeText(PROFILE.githubUrl);
+    copyProfileBtn.setAttribute("data-state", "copied");
+    copyProfileBtn.textContent = "Copied github.com/IlhamXkyo";
+    showToast("Profile URL copied");
+    setTimeout(() => {
+      copyProfileBtn.setAttribute("data-state", "idle");
+      copyProfileBtn.textContent = "Copy @IlhamXkyo URL";
+    }, 1800);
+  } catch {
+    showToast(PROFILE.githubUrl);
+  }
+});
+
+document.getElementById("back-to-top").addEventListener("click", () => {
+  soundEngine.tick(580);
+  window.scrollTo({ top: 0 });
+});
+
+// Command Palette (Ctrl+K / Cmd+K) using native <dialog>
+const cmdDialog = document.getElementById("cmd-dialog");
+const cmdInput = document.getElementById("cmd-input");
+const cmdList = document.getElementById("cmd-list");
+const cmdEmpty = document.getElementById("cmd-empty");
+let cmdSelection = 0;
+let cmdResults = [];
+
+wireDialogDismissFallback(cmdDialog);
+
+const COMMANDS = [
+  { title: "Jump to Selected Work", group: "Section", run: () => document.getElementById("work").scrollIntoView() },
+  { title: "Jump to Craft Disciplines", group: "Section", run: () => document.getElementById("craft").scrollIntoView() },
+  { title: "Jump to Living Archive", group: "Section", run: () => document.getElementById("archive").scrollIntoView() },
+  { title: "Jump to About & Journey", group: "Section", run: () => document.getElementById("about").scrollIntoView() },
+  { title: "Jump to Contact", group: "Section", run: () => document.getElementById("contact").scrollIntoView() },
+  { title: "Switch Obsidian / Archival Paper theme", group: "Action", run: toggleTheme },
+  {
+    title: "Toggle mechanical click sound",
+    group: "Action",
+    run: () => soundBtn.click()
+  },
+  {
+    title: "Pause / Play hero simulation",
+    group: "Action",
+    run: () => {
+      const paused = heroBench.togglePause();
+      showToast(paused ? "Hero simulation paused" : "Hero simulation running");
+    }
+  },
+  ...SELECTED_WORK.map((w) => ({
+    title: `Inspect ${w.title} (${w.subtitle})`,
+    group: "Case Study",
+    run: () => openCaseStudy(w.id)
+  })),
+  ...ARCHIVE_REPOS.map((r) => ({
+    title: `${r.title} (${r.language})`,
+    group: "GitHub Repo",
+    run: () => window.open(r.url, "_blank", "noopener,noreferrer")
+  }))
+];
+
+function renderCommands(query = "") {
+  const q = query.trim().toLowerCase();
+  cmdResults = q
+    ? COMMANDS.filter(
+        (c) => c.title.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)
+      )
+    : COMMANDS.slice(0, 14);
+  cmdSelection = 0;
+  cmdEmpty.hidden = cmdResults.length > 0;
+  cmdList.innerHTML = cmdResults
+    .map(
+      (c, i) => `
+        <li>
+          <button type="button" class="cmd-item" role="option" data-cmd-idx="${i}" aria-selected="${i === 0}">
+            <span class="cmd-item-title">${c.title}</span>
+            <span class="cmd-item-group mono">${c.group}</span>
+          </button>
+        </li>
+      `
+    )
+    .join("");
+
+  cmdList.querySelectorAll("[data-cmd-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-cmd-idx"));
+      executeCommand(idx);
+    });
+  });
+}
+
+function updateCmdSelection(nextIdx) {
+  if (!cmdResults.length) return;
+  cmdSelection = (nextIdx + cmdResults.length) % cmdResults.length;
+  cmdList.querySelectorAll("[data-cmd-idx]").forEach((btn, i) => {
+    btn.setAttribute("aria-selected", String(i === cmdSelection));
+    if (i === cmdSelection) btn.scrollIntoView({ block: "nearest" });
+  });
+}
+
+async function executeCommand(idx) {
+  const item = cmdResults[idx];
+  if (!item) return;
+  soundEngine.tick(720);
+  await closeTopLayer(cmdDialog);
+  item.run();
+}
+
+function openCmdPalette() {
+  soundEngine.tick(640);
+  cmdInput.value = "";
+  renderCommands("");
+  cmdDialog.showModal();
+  cmdInput.focus();
+}
+
+document.getElementById("cmd-trigger").addEventListener("click", openCmdPalette);
+document.getElementById("mobile-cmd-trigger").addEventListener("click", () => {
+  setMobileMenu(false);
+  openCmdPalette();
+});
+document.getElementById("cmd-close").addEventListener("click", () => closeTopLayer(cmdDialog));
+
+cmdInput.addEventListener("input", (e) => renderCommands(e.target.value));
+cmdInput.addEventListener("keydown", (e) => {
+  if (e.isComposing) return;
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    updateCmdSelection(cmdSelection + 1);
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    updateCmdSelection(cmdSelection - 1);
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    executeCommand(cmdSelection);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    if (cmdDialog.open) closeTopLayer(cmdDialog);
+    else openCmdPalette();
+  }
+});
+
+// Scroll reveal + active nav spy
+const revealEls = document.querySelectorAll(".reveal");
+const revealObserver = new IntersectionObserver(
+  (entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+);
+revealEls.forEach((el) => revealObserver.observe(el));
+
+const navLinks = [...document.querySelectorAll(".site-nav a")];
+const sections = navLinks
+  .map((a) => document.querySelector(a.getAttribute("href")))
+  .filter(Boolean);
+function syncNavSpy() {
+  if (window.scrollY < 260) {
+    navLinks.forEach((a) => a.removeAttribute("aria-current"));
+    return;
+  }
+  const pivot = window.scrollY + window.innerHeight * 0.35;
+  let activeId = "";
+  for (const sec of sections) {
+    if (sec.offsetTop <= pivot) activeId = `#${sec.id}`;
+  }
+  navLinks.forEach((a) => {
+    if (a.getAttribute("href") === activeId) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("scroll", syncNavSpy, { passive: true });
+syncNavSpy();
