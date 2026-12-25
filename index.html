@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ilham Xkyo | Systems Made Visible</title>
-  <meta name="description" content="Portfolio of Ilham Xkyo (@IlhamXkyo). Zero-dependency developer lenses, interactive browser physics laboratories, and full-stack web applications built from Indonesia.">
-  <meta property="og:title" content="Ilham Xkyo | Systems Made Visible">
-  <meta property="og:description" content="Zero-dependency lenses, real-time physics laboratories, and full-stack software shipped from Indonesia.">
+  <title>Ilham Xkyo | Complex Systems Made Alive</title>
+  <meta name="description" content="Interactive portfolio of Ilham Xkyo (@IlhamXkyo): real-time WebGL physics laboratories, zero-dependency developer lenses, and full-stack software built from Indonesia.">
+  <meta property="og:title" content="Ilham Xkyo | Complex Systems Made Alive">
+  <meta property="og:description" content="Real-time WebGL simulations, zero-dependency lenses, and interactive browser labs built from Indonesia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ilhamxkyo.github.io">
-  <meta name="theme-color" content="#0b0b0d">
+  <meta name="theme-color" content="#060608">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,50 +18,63 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Full-bleed live WebGL GPU Navier-Stokes fluid canvas behind the entire experience -->
+  <canvas id="fluid-bg" class="fluid-bg" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
   <div class="film-grain" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Desktop-only spring optical cursor (strictly hidden on touch devices) -->
+  <div class="optical-cursor" id="optical-cursor" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-dot"></span>
+    <span class="cursor-label mono" id="cursor-label"></span>
+  </div>
+
+  <!-- Floating cursor-tracked archive preview card (desktop only) -->
+  <aside class="archive-peek" id="archive-peek" aria-hidden="true">
+    <div class="peek-top mono">
+      <span id="peek-cat"></span>
+      <span id="peek-lang"></span>
+    </div>
+    <p class="peek-title" id="peek-title"></p>
+    <p class="peek-desc" id="peek-desc"></p>
+    <div class="peek-bar" id="peek-bar"></div>
+  </aside>
 
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand-mark" href="#top" aria-label="Ilham Xkyo home">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-pulse" aria-hidden="true"></span>
         <span>ILHAM XKYO</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
         <a href="#work">Work</a>
+        <a href="#lab">Lab</a>
         <a href="#craft">Craft</a>
         <a href="#archive">Archive</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#journey">Journey</a>
       </nav>
 
       <div class="header-tools">
-        <span class="header-clock mono" id="wit-clock" aria-label="Local time in Eastern Indonesia">00:00 WIT</span>
+        <span class="header-clock mono tabular" id="wit-clock" aria-label="Local time in Eastern Indonesia">00:00 WIT</span>
 
-        <button
-          type="button"
-          class="tool-btn"
-          id="sound-toggle"
-          aria-pressed="false"
-          aria-label="Enable mechanical click sound"
-          title="Toggle subtle mechanical sound"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+        <button type="button" class="tool-btn mono" id="fluid-pause-btn" aria-label="Pause background fluid motion" title="Pause or resume fluid simulation">
+          <span id="fluid-pause-label">PAUSE</span>
+        </button>
+
+        <button type="button" class="tool-btn icon-tool" id="sound-toggle" aria-pressed="false" aria-label="Enable tactile sound" title="Toggle Web Audio sound">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
             <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-            <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path>
-            <path class="sound-slash" d="M22 9l-6 6M16 9l6 6"></path>
+            <path class="sound-on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path>
+            <path class="sound-off" d="M22 9l-6 6M16 9l6 6"></path>
           </svg>
         </button>
 
-        <button
-          type="button"
-          class="tool-btn"
-          id="theme-toggle"
-          aria-label="Switch to archival paper light theme"
-          title="Switch Obsidian / Archival Paper"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+        <button type="button" class="tool-btn icon-tool" id="theme-toggle" aria-label="Switch to archival paper light theme" title="Switch Obsidian / Archival Paper">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
@@ -71,14 +84,7 @@
           <span>CMD+K</span>
         </button>
 
-        <button
-          type="button"
-          class="tool-btn mobile-menu-btn"
-          id="mobile-menu-trigger"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-          aria-label="Open navigation menu"
-        >
+        <button type="button" class="tool-btn icon-tool mobile-menu-btn" id="mobile-menu-trigger" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
             <path d="M3 7h18M3 12h18M3 17h18"></path>
           </svg>
@@ -89,114 +95,170 @@
 
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" hidden>
     <div class="shell mobile-drawer-inner">
-      <a href="#work" class="mobile-link">Work</a>
+      <a href="#work" class="mobile-link">Selected Work</a>
+      <a href="#lab" class="mobile-link">Workshop Lab</a>
       <a href="#craft" class="mobile-link">Craft</a>
-      <a href="#archive" class="mobile-link">Archive</a>
-      <a href="#about" class="mobile-link">About</a>
+      <a href="#archive" class="mobile-link">Archive (19)</a>
+      <a href="#journey" class="mobile-link">Journey</a>
       <a href="#contact" class="mobile-link">Contact</a>
-      <div class="mobile-drawer-footer">
+      <div class="mobile-drawer-actions">
         <a class="btn btn-primary" href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer">GitHub @IlhamXkyo</a>
-        <button type="button" class="btn btn-ghost" id="mobile-cmd-trigger">Search Repos (CMD+K)</button>
+        <button type="button" class="btn btn-glass" id="mobile-cmd-trigger">Search Repos (CMD+K)</button>
       </div>
     </div>
   </nav>
 
   <main id="main">
+    <!-- Hero over full-bleed WebGL fluid -->
     <section id="top" class="hero" aria-labelledby="hero-heading">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow mono">ILHAM XKYO &middot; INDONESIA &middot; 43 REPOS</p>
-          <h1 id="hero-heading" class="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-content">
+          <p class="hero-eyebrow mono">ILHAM XKYO &middot; INDONESIA &middot; 43 PUBLIC REPOS</p>
+          <h1 id="hero-heading" class="hero-title kinetic-type">
+            <span class="hero-line">COMPLEX</span>
             <span class="hero-line">SYSTEMS</span>
-            <span class="hero-line">MADE</span>
-            <span class="hero-line hero-italic">visible.</span>
+            <span class="hero-line hero-mix">made <em class="serif-glow">alive.</em></span>
           </h1>
           <p class="hero-lead">
-            Zero-dependency lenses, real-time physics laboratories, and full-stack software built from Indonesia since February 2026.
+            Creative systems engineer crafting real-time WebGL simulations, zero-dependency optical lenses, and resilient full-stack software.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">Explore Work</a>
-            <a class="btn btn-ghost" href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-primary magnetic" href="#work" data-cursor="EXPLORE">Explore Work &#8595;</a>
+            <a class="btn btn-glass magnetic" href="#lab" data-cursor="TERMINAL">Live Playground</a>
+            <button type="button" class="btn btn-subtle mono magnetic" id="hero-burst-btn" data-cursor="VORTEX">Pulse Fluid</button>
           </div>
-          <dl class="hero-facts" aria-label="Workshop facts">
-            <div class="fact-item">
-              <dt class="mono">REPOS</dt>
-              <dd class="mono tabular">43</dd>
-            </div>
-            <div class="fact-item">
-              <dt class="mono">RUNTIME DEPS</dt>
-              <dd class="mono tabular">00</dd>
-            </div>
-            <div class="fact-item">
-              <dt class="mono">SINCE</dt>
-              <dd class="mono tabular">FEB 2026</dd>
-            </div>
-          </dl>
         </div>
 
-        <div class="bench-column">
-          <div class="optical-bench" id="hero-bench" data-state="running" data-mode="flow">
-            <div class="bench-hairline bench-hairline-v" aria-hidden="true"></div>
-            <div class="bench-hairline bench-hairline-h-top" aria-hidden="true"></div>
-            <div class="bench-hairline bench-hairline-h-bot" aria-hidden="true"></div>
-
-            <div class="bench-stage">
-              <canvas
-                id="hero-canvas"
-                class="bench-canvas"
-                aria-label="Interactive physics and telemetry optical bench. Move pointer or drag to inspect streamlines, token streams, or chaotic phase orbits."
-              ></canvas>
-
-              <div class="bench-overlay-top">
-                <span class="bench-caption mono" id="bench-caption">AEROFLOW TUNNEL &middot; NACA 2412</span>
-                <div class="bench-controls">
-                  <button type="button" class="bench-ctrl-btn mono" id="bench-action-btn" hidden>Inject Burst</button>
-                  <button type="button" class="bench-ctrl-btn mono" id="bench-pause-btn">Pause</button>
-                </div>
-              </div>
-
-              <div class="bench-readout mono tabular" id="bench-readout" aria-live="off">
-                <div><span>VEL</span><strong id="readout-a">142.4 m/s</strong></div>
-                <div><span>VORT</span><strong id="readout-b">0.018</strong></div>
-                <div><span>AOA</span><strong id="readout-c">+4.2&deg;</strong></div>
-              </div>
-            </div>
-
-            <div class="bench-tabs" role="tablist" aria-label="Optical bench laboratory mode">
-              <button type="button" role="tab" class="bench-tab mono" data-bench-mode="flow" aria-selected="true">FLOW</button>
-              <button type="button" role="tab" class="bench-tab mono" data-bench-mode="stream" aria-selected="false">STREAM</button>
-              <button type="button" role="tab" class="bench-tab mono" data-bench-mode="phase" aria-selected="false">PHASE</button>
-            </div>
-          </div>
+        <div class="hero-footer mono">
+          <span class="hero-tracks">LENSES &middot; FLUIDS &middot; FULL-STACK</span>
+          <span class="hero-hint">MOVE OR CLICK ANYWHERE TO SWIRL FLUID</span>
+          <a class="hero-scroll-cue" href="#manifesto">SCROLL TO EXPLORE &#8595;</a>
         </div>
       </div>
     </section>
 
-    <section id="work" class="section section-work" aria-labelledby="work-heading">
-      <div class="shell">
-        <header class="section-head">
+    <!-- Scroll-scrubbed kinetic manifesto -->
+    <section id="manifesto" class="manifesto" aria-label="Engineering philosophy">
+      <div class="manifesto-ghost mono" id="manifesto-ghost" aria-hidden="true">
+        LENSES &middot; FLUIDS &middot; CHAOS &middot; ZERO DEPENDENCIES &middot; LENSES &middot; FLUIDS &middot; CHAOS
+      </div>
+      <div class="shell manifesto-inner">
+        <p class="section-kicker mono">PHILOSOPHY</p>
+        <p class="manifesto-text" id="manifesto-text"></p>
+      </div>
+    </section>
+
+    <!-- Sticky horizontal interactive gallery -->
+    <section id="work" class="work-section" aria-labelledby="work-heading">
+      <div class="work-sticky" id="work-sticky">
+        <div class="shell work-head">
           <div>
-            <p class="section-kicker mono">SELECTED SPECIMENS</p>
-            <h2 id="work-heading" class="section-title">Work that shows its machinery.</h2>
+            <p class="section-kicker mono">PLAYABLE EXHIBITION</p>
+            <h2 id="work-heading" class="work-title kinetic-type">SELECTED WORK</h2>
           </div>
-          <p class="section-summary">
-            Each featured build runs a live interactive plate instead of a static placeholder. Select any project to inspect its architecture, metrics, and repository.
-          </p>
-        </header>
+          <div class="work-hud">
+            <div class="work-rail" aria-hidden="true">
+              <div class="work-rail-fill" id="work-rail-fill"></div>
+            </div>
+            <span class="work-counter mono tabular" id="work-counter">01 / 07</span>
+          </div>
+        </div>
 
-        <div class="exhibition-grid" id="work-grid"></div>
+        <div class="work-viewport">
+          <div class="work-track" id="work-track"></div>
+        </div>
       </div>
     </section>
 
+    <!-- Live interactive workshop terminal and profile -->
+    <section id="lab" class="section section-lab" aria-labelledby="lab-heading">
+      <div class="shell lab-grid">
+        <div class="lab-profile">
+          <p class="section-kicker mono">THE WORKSHOP</p>
+          <h2 id="lab-heading" class="section-title kinetic-type">
+            I make complex systems <em class="serif-glow">legible.</em>
+          </h2>
+
+          <div class="profile-card">
+            <figure class="avatar-plate">
+              <img
+                src="https://avatars.githubusercontent.com/u/263917511?v=4"
+                alt="Ilham Xkyo GitHub portrait"
+                width="96"
+                height="96"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+            <div>
+              <p class="profile-name">Ilham Xkyo</p>
+              <p class="profile-handle mono">@IlhamXkyo &middot; Eastern Indonesia (WIT)</p>
+              <p class="profile-quote">&ldquo;just want to make something useful&rdquo;</p>
+            </div>
+          </div>
+
+          <div class="about-prose" id="about-prose"></div>
+
+          <dl class="stats-grid" id="about-stats" aria-label="Workshop statistics"></dl>
+
+          <div class="lang-block" aria-label="Repository language mix">
+            <div class="lang-meta mono tabular">
+              <span>LANGUAGE MIX</span>
+              <span>FEB &ndash; NOV 2026</span>
+            </div>
+            <div class="lang-bar" id="lang-bar" aria-hidden="true"></div>
+            <ul class="lang-legend mono tabular" id="lang-legend"></ul>
+          </div>
+        </div>
+
+        <div class="terminal-wrap">
+          <div class="terminal-shell" data-cursor="TYPE">
+            <header class="terminal-bar mono">
+              <div class="terminal-lights" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span>ilham@workshop &mdash; interactive zsh</span>
+              <span class="terminal-live mono">LIVE</span>
+            </header>
+
+            <div class="terminal-output mono" id="terminal-output" aria-live="polite"></div>
+
+            <form class="terminal-form mono" id="terminal-form">
+              <label for="terminal-input" class="sr-only">Run a workshop command</label>
+              <span class="term-prompt" aria-hidden="true">ilham@workshop ~$</span>
+              <input
+                type="text"
+                id="terminal-input"
+                class="term-input mono"
+                placeholder="type 'help', 'fluid burst', 'slop ...', or 'open aeroflow-lab'"
+                autocomplete="off"
+                spellcheck="false"
+              >
+            </form>
+
+            <div class="terminal-shortcuts mono" id="terminal-shortcuts">
+              <button type="button" class="term-chip" data-term-cmd="help">help</button>
+              <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
+              <button type="button" class="term-chip" data-term-cmd="ls labs">ls labs</button>
+              <button type="button" class="term-chip" data-term-cmd="fluid burst">fluid burst</button>
+              <button type="button" class="term-chip" data-term-cmd='slop "In today&#39;s fast-paced digital landscape, seamless synergy unlocks transformative innovation."'>slop demo</button>
+              <button type="button" class="term-chip" data-term-cmd="open air-swipe-keyboard">open air-swipe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft disciplines native accordion -->
     <section id="craft" class="section section-craft" aria-labelledby="craft-heading">
       <div class="shell">
         <header class="section-head">
           <div>
-            <p class="section-kicker mono">FOUR DISCIPLINES</p>
-            <h2 id="craft-heading" class="section-title">Focused instruments, hand-written math.</h2>
+            <p class="section-kicker mono">FOUR TRACKS</p>
+            <h2 id="craft-heading" class="section-title kinetic-type">Focused instruments, hand-written math.</h2>
           </div>
           <p class="section-summary">
-            Every repository belongs to one of four working tracks. Expand any discipline to inspect its capabilities and open repositories directly.
+            Every experiment lives in one of four engineering disciplines. Expand any row to inspect capabilities and open repositories directly.
           </p>
         </header>
 
@@ -204,20 +266,21 @@
       </div>
     </section>
 
+    <!-- Living archive with cursor peek and search -->
     <section id="archive" class="section section-archive" aria-labelledby="archive-heading">
       <div class="shell">
         <header class="section-head section-head-compact">
           <div>
             <p class="section-kicker mono">LIVING INDEX</p>
-            <h2 id="archive-heading" class="section-title">Workshop archive.</h2>
+            <h2 id="archive-heading" class="section-title kinetic-type">Workshop archive.</h2>
           </div>
-          <a class="inline-link mono" href="https://github.com/IlhamXkyo?tab=repositories" target="_blank" rel="noopener noreferrer">
-            All 43 repositories on GitHub &#8599;
+          <a class="inline-link mono magnetic" href="https://github.com/IlhamXkyo?tab=repositories" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB">
+            All 43 repositories &#8599;
           </a>
         </header>
 
         <div class="archive-toolbar">
-          <div class="filter-group" role="tablist" aria-label="Filter repositories by discipline" id="archive-filters">
+          <div class="filter-group" role="tablist" aria-label="Filter repositories by category" id="archive-filters">
             <button type="button" role="tab" class="filter-tab mono" data-filter="all" aria-selected="true">All <span class="tabular">19</span></button>
             <button type="button" role="tab" class="filter-tab mono" data-filter="tools" aria-selected="false">Tooling <span class="tabular">5</span></button>
             <button type="button" role="tab" class="filter-tab mono" data-filter="sim" aria-selected="false">Simulation <span class="tabular">6</span></button>
@@ -226,114 +289,76 @@
           </div>
 
           <label class="archive-search">
-            <span class="sr-only">Search repositories</span>
-            <input
-              type="search"
-              id="archive-search-input"
-              class="search-input mono"
-              placeholder="Filter by repo, stack, or keyword..."
-              autocomplete="off"
-            >
+            <span class="sr-only">Filter repositories</span>
+            <input type="search" id="archive-search-input" class="search-input mono" placeholder="Search repo, language, or topic..." autocomplete="off">
           </label>
         </div>
 
         <div class="archive-ledger" id="archive-list" data-state="ready"></div>
 
         <div class="empty-state" id="archive-empty" hidden>
-          <p class="empty-title">No repositories match that filter.</p>
-          <p class="empty-desc">Try another keyword or switch back to the full indexed workshop list.</p>
-          <button type="button" class="btn btn-ghost mono" id="archive-reset-btn">Reset filters</button>
+          <p class="empty-title">No repositories match that query.</p>
+          <p class="empty-desc">Try another keyword or reset back to all 19 indexed repositories.</p>
+          <button type="button" class="btn btn-glass mono" id="archive-reset-btn">Reset filters</button>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section section-about" aria-labelledby="about-heading">
-      <div class="shell about-grid">
-        <div class="about-sticky">
-          <p class="section-kicker mono">THE WORKSHOP</p>
-          <h2 id="about-heading" class="about-lead">
-            I like making complex systems <span class="serif-accent">legible.</span>
-          </h2>
-
-          <div class="portrait-row">
-            <figure class="portrait-frame">
-              <img
-                src="https://avatars.githubusercontent.com/u/263917511?v=4"
-                alt="Ilham Xkyo GitHub avatar"
-                width="112"
-                height="112"
-                loading="lazy"
-                decoding="async"
-              >
-            </figure>
-            <div class="portrait-meta">
-              <p class="portrait-name">Ilham Xkyo</p>
-              <p class="mono portrait-handle">@IlhamXkyo &middot; Indonesia (WIT)</p>
-              <p class="portrait-bio">&ldquo;just want to make something useful&rdquo;</p>
-            </div>
-          </div>
-
-          <div class="about-copy" id="about-paragraphs"></div>
-
-          <dl class="stats-strip" id="about-stats" aria-label="Workshop statistics"></dl>
-
-          <div class="lang-block" aria-label="Language distribution across repositories">
-            <div class="lang-head">
-              <span class="mono">LANGUAGE MIX</span>
-              <span class="mono tabular">FEB &ndash; NOV 2026</span>
-            </div>
-            <div class="lang-bar" id="lang-bar" aria-hidden="true"></div>
-            <ul class="lang-legend mono tabular" id="lang-legend"></ul>
-          </div>
+    <!-- Scroll-lit chronology -->
+    <section id="journey" class="section section-journey" aria-labelledby="journey-heading">
+      <div class="shell journey-layout">
+        <div class="journey-intro">
+          <p class="section-kicker mono">CHRONOLOGY</p>
+          <h2 id="journey-heading" class="section-title kinetic-type">Nine months, forty-three experiments.</h2>
+          <p class="section-summary">
+            No team, no heavy framework, no shortcut. Every milestone links directly to its real public repository on GitHub.
+          </p>
         </div>
 
-        <div class="journey-col">
-          <div class="journey-head">
-            <p class="section-kicker mono">CHRONOLOGY</p>
-            <h3 class="journey-title">Nine months, forty-three experiments.</h3>
-            <p class="journey-sub">No team, no heavy framework, no shortcut. Every milestone links straight to its public repository.</p>
+        <div class="timeline-wrap">
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-spine-fill" id="timeline-spine-fill"></div>
           </div>
           <ol class="timeline" id="journey-list"></ol>
         </div>
       </div>
     </section>
 
+    <!-- Closing collaboration statement -->
     <section id="contact" class="section section-contact" aria-labelledby="contact-heading">
-      <div class="shell contact-grid">
-        <div class="contact-main">
-          <p class="section-kicker mono">COLLABORATION</p>
-          <h2 id="contact-heading" class="contact-title">
-            Have a system worth making <span class="serif-accent">visible?</span>
-          </h2>
-          <p class="contact-lead">
-            Building a developer instrument, an interactive web experience, or a full-stack application that needs clean engineering from first byte to final frame.
-          </p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer">Say Hi on GitHub &#8599;</a>
-            <button type="button" class="btn btn-ghost mono" id="copy-profile-btn" data-state="idle">Copy @IlhamXkyo URL</button>
-          </div>
+      <div class="shell contact-stage">
+        <p class="section-kicker mono">COLLABORATION</p>
+        <h2 id="contact-heading" class="contact-title kinetic-type">
+          LET'S MAKE<br>SOMETHING <em class="serif-glow">alive.</em>
+        </h2>
+        <p class="contact-lead">
+          Got a developer tool that should exist, an interactive web experience to build, or a full-stack product that needs clean engineering?
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary btn-lg magnetic" href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB">
+            Say Hi on GitHub &#8599;
+          </a>
+          <button type="button" class="btn btn-glass btn-lg mono magnetic" id="copy-profile-btn" data-state="idle" data-cursor="COPY">
+            Copy @IlhamXkyo URL
+          </button>
         </div>
 
-        <div class="contact-ledger">
-          <a class="contact-row" href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer">
-            <span class="mono contact-row-key">GITHUB</span>
-            <span class="contact-row-val">@IlhamXkyo (43 repositories)</span>
-            <span class="mono" aria-hidden="true">&#8599;</span>
+        <div class="contact-strip">
+          <a class="contact-card" href="https://github.com/IlhamXkyo?tab=repositories" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+            <span class="mono contact-label">REPOSITORIES</span>
+            <span class="contact-val">43 public builds &#8599;</span>
           </a>
-          <a class="contact-row" href="https://github.com/IlhamXkyo/sse-lens" target="_blank" rel="noopener noreferrer">
-            <span class="mono contact-row-key">LATEST TOOL</span>
-            <span class="contact-row-val">sse-lens (LLM stream profiler)</span>
-            <span class="mono" aria-hidden="true">&#8599;</span>
+          <a class="contact-card" href="https://github.com/IlhamXkyo/aeroflow-lab" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+            <span class="mono contact-label">PHYSICS LAB</span>
+            <span class="contact-val">aeroflow-lab &#8599;</span>
           </a>
-          <a class="contact-row" href="https://github.com/IlhamXkyo/aeroflow-lab" target="_blank" rel="noopener noreferrer">
-            <span class="mono contact-row-key">FEATURED LAB</span>
-            <span class="contact-row-val">aeroflow-lab (Fluid &amp; vortex audio)</span>
-            <span class="mono" aria-hidden="true">&#8599;</span>
+          <a class="contact-card" href="https://github.com/IlhamXkyo/sse-lens" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+            <span class="mono contact-label">LATEST CLI</span>
+            <span class="contact-val">sse-lens &#8599;</span>
           </a>
-          <a class="contact-row" href="https://ilhamxkyo.github.io" target="_blank" rel="noopener noreferrer">
-            <span class="mono contact-row-key">HOME</span>
-            <span class="contact-row-val">ilhamxkyo.github.io</span>
-            <span class="mono" aria-hidden="true">&#8599;</span>
+          <a class="contact-card" href="https://github.com/IlhamXkyo/slop-lens" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+            <span class="mono contact-label">STARRED REPO</span>
+            <span class="contact-val">slop-lens &#9733; 1 &#8599;</span>
           </a>
         </div>
       </div>
@@ -342,24 +367,26 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <div class="footer-col">
+      <div>
         <span class="brand-mark-small">ILHAM XKYO</span>
-        <p class="footer-note">Vanilla HTML, CSS, and JavaScript. Zero runtime dependencies. Zero trackers.</p>
+        <p class="footer-note">WebGL2 GPU fluid, playable browser labs, zero trackers.</p>
       </div>
-      <div class="footer-col footer-links mono">
+      <div class="footer-links mono">
         <a href="#work">Work</a>
+        <a href="#lab">Lab</a>
         <a href="#craft">Craft</a>
         <a href="#archive">Archive</a>
-        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
         <a href="https://github.com/IlhamXkyo" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
       </div>
-      <div class="footer-col footer-right mono tabular">
+      <div class="footer-right mono tabular">
         <span id="footer-clock">00:00:00 WIT</span>
         <button type="button" class="text-btn mono" id="back-to-top">Back to top &#8593;</button>
       </div>
     </div>
   </footer>
 
+  <!-- Native <dialog> Case Study Modal -->
   <dialog id="case-dialog" class="modal-dialog case-dialog" closedby="any" aria-labelledby="case-title">
     <div class="modal-shell">
       <header class="modal-head">
@@ -367,68 +394,52 @@
           <p class="mono modal-kicker" id="case-kicker"></p>
           <h1 id="case-title" class="modal-title"></h1>
         </div>
-        <button type="button" class="tool-btn modal-close" id="case-close" aria-label="Close case study">
+        <button type="button" class="tool-btn icon-tool" id="case-close" aria-label="Close case study">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
             <path d="M18 6L6 18M6 6l12 12"></path>
           </svg>
         </button>
       </header>
-
       <div class="modal-body">
-        <div class="modal-specimen-wrap">
-          <canvas id="case-canvas" class="modal-canvas" aria-label="Interactive project specimen"></canvas>
-          <span class="mono modal-specimen-hint" id="case-hint"></span>
-        </div>
-
+        <p class="modal-summary" id="case-summary"></p>
         <dl class="modal-metrics tabular" id="case-metrics"></dl>
-
         <div class="modal-narrative">
           <div>
             <h2 class="mono modal-subhead">PROBLEM</h2>
             <p id="case-problem"></p>
           </div>
           <div>
-            <h2 class="mono modal-subhead">APPROACH</h2>
+            <h2 class="mono modal-subhead">ENGINEERING APPROACH</h2>
             <p id="case-approach"></p>
           </div>
         </div>
-
         <div class="modal-tags mono" id="case-tags"></div>
       </div>
-
       <footer class="modal-foot">
-        <button type="button" class="btn btn-ghost mono" id="case-copy-clone" data-state="idle">Copy git clone</button>
+        <button type="button" class="btn btn-glass mono" id="case-copy-clone" data-state="idle">Copy git clone</button>
         <a class="btn btn-primary" id="case-repo-link" href="#" target="_blank" rel="noopener noreferrer">Open on GitHub &#8599;</a>
       </footer>
     </div>
   </dialog>
 
+  <!-- Native <dialog> Command Palette (Ctrl+K / Cmd+K) -->
   <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" closedby="any" aria-labelledby="cmd-title">
     <div class="modal-shell cmd-shell">
       <header class="cmd-head">
         <h1 id="cmd-title" class="sr-only">Command palette</h1>
         <label class="cmd-input-wrap">
           <span class="mono cmd-prefix">&gt;</span>
-          <input
-            type="search"
-            id="cmd-input"
-            class="cmd-input mono"
-            placeholder="Jump to section, open lab, search 19 repos, or toggle theme..."
-            autocomplete="off"
-            autofocus
-          >
+          <input type="search" id="cmd-input" class="cmd-input mono" placeholder="Jump to section, open lab, search 19 repos, or pulse fluid..." autocomplete="off" autofocus>
         </label>
-        <button type="button" class="tool-btn modal-close" id="cmd-close" aria-label="Close command palette">
-          <span class="mono">ESC</span>
-        </button>
+        <button type="button" class="tool-btn mono" id="cmd-close" aria-label="Close command palette">ESC</button>
       </header>
-      <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Command results"></ul>
+      <ul class="cmd-list" id="cmd-list" role="listbox" aria-label="Command palette results"></ul>
       <div class="empty-state cmd-empty" id="cmd-empty" hidden>
         <p class="empty-title">No matching command or repository.</p>
       </div>
       <footer class="cmd-foot mono">
         <span>&#8593;&#8595; Navigate</span>
-        <span>&#8629; Select</span>
+        <span>&#8629; Execute</span>
         <span>ESC Close</span>
       </footer>
     </div>
