@@ -5,9 +5,9 @@ import {
   CRAFT_DISCIPLINES,
   ARCHIVE_REPOS,
   JOURNEY_MILESTONES
-} from "./data.js";
-import { initFluidBackground } from "./fluid-webgl.js";
-import { mountProjectPlayground, analyzeSlopText } from "./playgrounds.js";
+} from "./data.js?v=4";
+import { initFluidBackground } from "./fluid-webgl.js?v=4";
+import { mountProjectPlayground, analyzeSlopText } from "./playgrounds.js?v=4";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
