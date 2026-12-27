@@ -4,6 +4,10 @@ Hand-coded interactive portfolio for **Ilham Xkyo** ([@IlhamXkyo](https://github
 
 No framework, no build step, no trackers. Pure HTML, CSS, vanilla ES modules, and WebGL2 GLSL.
 
+![Hero Preview](preview/01-hero.webp)
+
+Live site: [https://ilhamxkyo.github.io](https://ilhamxkyo.github.io)
+
 ## Run locally
 
 Serve over HTTP from this directory (required for native ES modules):

@@ -88,15 +88,15 @@ function mountAeroflowStage(stage, onSound) {
     const half = chord * 0.5;
     const thick = chord * 0.175;
 
-    // Soft ambient shadow beneath wing
+    // Soft ambient shadow beneath wing without per-frame canvas filter blur
     ctx.save();
     ctx.translate(0, 14);
+    const shGrad = ctx.createRadialGradient(0, 0, chord * 0.08, 0, 0, chord * 0.56);
+    shGrad.addColorStop(0, "rgba(0, 0, 0, 0.58)");
+    shGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = shGrad;
     ctx.beginPath();
-    ctx.moveTo(-half, 0);
-    ctx.bezierCurveTo(-half * 0.85, -thick, -half * 0.1, -thick, half, 0);
-    ctx.bezierCurveTo(-half * 0.1, thick * 0.72, -half * 0.85, thick * 0.88, -half, 0);
-    ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-    ctx.filter = "blur(10px)";
+    ctx.ellipse(0, 0, half * 1.05, thick * 1.45, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
@@ -236,6 +236,9 @@ function mountAeroflowStage(stage, onSound) {
     if (visible && !reduced && !rafId) rafId = requestAnimationFrame(tick);
   }, { threshold: 0.05 });
   obs.observe(stage);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && visible && !reduced && !rafId) rafId = requestAnimationFrame(tick);
+  });
 
   render(false);
   if (!reduced) rafId = requestAnimationFrame(tick);
@@ -620,6 +623,19 @@ function mountSseStage(stage, onSound) {
     }
   }, { threshold: 0.05 });
   obs.observe(stage);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && visible && !reduced && !rafId) {
+      const resumeTick = () => {
+        if (!reduced && visible && !document.hidden) {
+          render(true);
+          rafId = requestAnimationFrame(resumeTick);
+        } else {
+          rafId = 0;
+        }
+      };
+      rafId = requestAnimationFrame(resumeTick);
+    }
+  });
   render(false);
 }
 
@@ -854,6 +870,19 @@ function mountTorsionStage(stage, onSound) {
     }
   }, { threshold: 0.05 });
   obs.observe(stage);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && visible && !reduced && !rafId) {
+      const resumeTick = () => {
+        if (!reduced && visible && !document.hidden) {
+          render(true);
+          rafId = requestAnimationFrame(resumeTick);
+        } else {
+          rafId = 0;
+        }
+      };
+      rafId = requestAnimationFrame(resumeTick);
+    }
+  });
   render(false);
 }
 

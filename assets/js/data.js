@@ -5,9 +5,9 @@ export const PROFILE = {
   timezone: "Asia/Jayapura",
   timezoneLabel: "WIT",
   bio: "just want to make something useful",
-  reposCount: 43,
+  reposCount: 49,
   languagesCount: 3,
-  monthsBuilding: 9,
+  monthsBuilding: 10,
   starsCount: 1,
   joined: "2026-02-25",
   githubUrl: "https://github.com/IlhamXkyo",
@@ -15,21 +15,22 @@ export const PROFILE = {
   siteUrl: "https://ilhamxkyo.github.io",
   avatarUrl: "https://avatars.githubusercontent.com/u/263917511?v=4",
   aboutParagraphs: [
-    "Halo, I am Ilham, a full-stack web developer from Indonesia building calm machinery and tactile browser experiments. Since February 2026, my GitHub has grown into an active workshop of 43 public repositories across JavaScript, Python, and PHP.",
+    "Halo, I am Ilham, a full-stack web developer from Indonesia building calm machinery and tactile browser experiments. Since February 2026, my GitHub has grown into an active workshop of 49 public repositories across JavaScript, TypeScript, Python, and PHP.",
     "Half the workshop builds diagnostic lenses: zero-dependency CLIs that expose LLM stream cadence, MCP token bloat, and AI-flavoured prose. The other half explores live physics: Eulerian wind tunnels, chaotic pendulums, artificial chemistry, and touchless gesture input.",
     "One rule stays consistent: zero unnecessary dependencies, zero dead pixels."
   ],
   stats: [
-    { value: 43, display: "43", label: "Public repos" },
+    { value: 49, display: "49", label: "Public repos" },
     { value: 3, display: "03", label: "Core languages" },
-    { value: 9, display: "09", label: "Months shipping" },
+    { value: 10, display: "10", label: "Months shipping" },
     { value: 1, display: "01", label: "GitHub star" }
   ],
   languageMix: [
-    { language: "JavaScript", percent: 58, color: "#ff521b" },
-    { language: "Python", percent: 19, color: "#2dd4a8" },
-    { language: "CSS / HTML", percent: 13, color: "#ffaa3b" },
-    { language: "PHP", percent: 10, color: "#c2bdb3" }
+    { language: "JavaScript", percent: 52, color: "#ff521b" },
+    { language: "Python", percent: 22, color: "#2dd4a8" },
+    { language: "HTML / CSS", percent: 15, color: "#ffaa3b" },
+    { language: "TypeScript", percent: 9, color: "#60a5fa" },
+    { language: "PHP", percent: 2, color: "#c2bdb3" }
   ]
 };
 
@@ -386,7 +387,7 @@ export const JOURNEY_MILESTONES = [
   {
     date: "NOW",
     title: "Next signal",
-    text: "43 public repositories and counting. The next lab is usually already open in a terminal tab.",
-    links: [{ label: "All 43 repositories", url: "https://github.com/IlhamXkyo?tab=repositories" }]
+    text: "49 public repositories and counting. The next lab is usually already open in a terminal tab.",
+    links: [{ label: "All 49 repositories", url: "https://github.com/IlhamXkyo?tab=repositories" }]
   }
 ];

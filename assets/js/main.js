@@ -84,6 +84,7 @@ document.getElementById("hero-burst-btn").addEventListener("click", () => {
 const witClockEl = document.getElementById("wit-clock");
 const footerClockEl = document.getElementById("footer-clock");
 function updateClocks() {
+  if (document.hidden) return;
   try {
     const now = new Date();
     const hhmm = new Intl.DateTimeFormat("en-GB", {
@@ -376,7 +377,7 @@ function runTerminalCommand(raw) {
     appendTerm("  clear                clear terminal history");
   } else if (lower === "whoami") {
     appendTerm("Ilham Xkyo (@IlhamXkyo) · Indonesia (WIT / UTC+9)", "term-ok");
-    appendTerm("\"just want to make something useful\" — 43 public repos since Feb 2026.");
+    appendTerm("\"just want to make something useful\": 49 public repos since Feb 2026.");
   } else if (lower === "ls" || lower === "ls labs") {
     SELECTED_WORK.forEach((w) => appendTerm(`  ${w.index}  ${w.id.padEnd(20, " ")} [${w.language}]`));
   } else if (lower.startsWith("open ")) {
@@ -408,9 +409,9 @@ function runTerminalCommand(raw) {
 }
 
 appendTerm("ilham@workshop ~$ whoami", "term-cmd");
-appendTerm("ilhamxkyo · 43 public repos · zero-dependency tools & browser physics labs", "term-ok");
+appendTerm("ilhamxkyo · 49 public repos · zero-dependency tools & browser physics labs", "term-ok");
 appendTerm("ilham@workshop ~$ ls stack/", "term-cmd");
-appendTerm("javascript (58%)  python (19%)  css/html (13%)  php (10%)");
+appendTerm("javascript (52%)  python (22%)  html/css (15%)  typescript (9%)  php (2%)");
 appendTerm("Type 'help' or click any shortcut below to interact live.", "term-muted");
 
 termForm.addEventListener("submit", (e) => {
